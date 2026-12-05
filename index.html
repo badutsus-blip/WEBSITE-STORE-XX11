@@ -276,7 +276,7 @@ function watchSocialData(){
 }
 let chessGame=null,chessSelected=null,chessMode='ai',chessAiThinking=false;
 function setChessMode(mode,button){chessMode=mode;document.querySelectorAll('#page-chess .pill').forEach(x=>x.classList.remove('active'));button.classList.add('active');document.getElementById('chessOnlineTools').hidden=mode!=='online';if(mode!=='online'&&arcadeKind==='chess')leaveArcadeRoom();restartChess();}
-function chessAiMove(){if(!chessGame||chessGame.isGameOver()||chessGame.turn()!=='b')return;chessAiThinking=true;document.getElementById('chessMessage').textContent='AI sedang berpikir...';setTimeout(()=>{if(!chessGame||chessGame.isGameOver()){chessAiThinking=false;return;}const moves=chessGame.moves({verbose:true});if(moves.length){const scored=moves.map(m=>({m,score:m.captured?({q:9,r:5,b:3,n:3,p:1})[m.captured]||0:0})).sort((a,b)=>b.score-a.score);const pool=scored.slice(0,Math.max(1,Math.ceil(scored.length/3)));chessGame.move(pool[Math.floor(Math.random()*pool.length)].m);}chessAiThinking=false;renderChess();},500);}
+function chessAiMove(){if(!chessGame||chessGame.game_over()||chessGame.turn()!=='b')return;chessAiThinking=true;document.getElementById('chessMessage').textContent='AI sedang berpikir...';setTimeout(()=>{if(!chessGame||chessGame.game_over()){chessAiThinking=false;return;}const moves=chessGame.moves({verbose:true});if(moves.length){const scored=moves.map(m=>({m,score:m.captured?({q:9,r:5,b:3,n:3,p:1})[m.captured]||0:0})).sort((a,b)=>b.score-a.score);const pool=scored.slice(0,Math.max(1,Math.ceil(scored.length/3)));chessGame.move(pool[Math.floor(Math.random()*pool.length)].m);}chessAiThinking=false;renderChess();},500);}
 
 const chessGlyphs={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'}};
 function chessInit(){
@@ -295,11 +295,11 @@ function renderChess(){
   btn.addEventListener('click',()=>clickChessSquare(square));boardEl.append(btn);
  }));
  const side=chessGame.turn()==='w'?'Putih':'Hitam';
- document.getElementById('chessStatus').textContent=chessGame.isCheckmate()?'Skakmat — '+(side==='Putih'?'Hitam':'Putih')+' menang.':chessGame.isDraw()?'Permainan remis.':side+' jalan.'+(chessGame.isCheck()?' Skak!':'');
- document.getElementById('chessMessage').textContent=chessGame.isGameOver()?'Permainan selesai. Tekan Mulai ulang untuk bermain lagi.':chessSelected?'Pilih kotak tujuan yang ditandai.':'Pilih bidak '+side.toLowerCase()+'.';
+ document.getElementById('chessStatus').textContent=chessGame.in_checkmate()?'Skakmat — '+(side==='Putih'?'Hitam':'Putih')+' menang.':chessGame.in_draw()?'Permainan remis.':side+' jalan.'+(chessGame.in_check()?' Skak!':'');
+ document.getElementById('chessMessage').textContent=chessGame.game_over()?'Permainan selesai. Tekan Mulai ulang untuk bermain lagi.':chessSelected?'Pilih kotak tujuan yang ditandai.':'Pilih bidak '+side.toLowerCase()+'.';
 }
 function clickChessSquare(square){
- if(!chessGame||chessGame.isGameOver()||chessAiThinking||(chessMode==='ai'&&chessGame.turn()==='b')||(chessMode==='online'&&(!arcadeRoomRef||chessGame.turn()!==(arcadeMark==='X'?'w':'b'))))return;
+ if(!chessGame||chessGame.game_over()||chessAiThinking||(chessMode==='ai'&&chessGame.turn()==='b')||(chessMode==='online'&&(!arcadeRoomRef||chessGame.turn()!==(arcadeMark==='X'?'w':'b'))))return;
  const piece=chessGame.get(square);
  if(chessSelected){
   const move=chessGame.moves({square:chessSelected,verbose:true}).find(m=>m.to===square);
