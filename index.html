@@ -1,13 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FORTYHN</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f8ff">
+<title>FORTYHN — Premium Digital Store</title>
+<style>
+:root{--ink:#17172b;--muted:#777b91;--purple:#7057f5;--pink:#ef6bb5;--line:#ececf5;--bg:#f7f8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#ffffffdf;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:22px;letter-spacing:1.5px}.brand span{color:var(--purple)}.cart{border:0;background:#201d39;color:white;padding:11px 16px;border-radius:13px;font-weight:700;cursor:pointer}
+main{max-width:1120px;margin:auto;padding:28px 22px 70px}.hero{border-radius:28px;padding:42px 36px;background:linear-gradient(115deg,#e9e5ff,#ffe8f3 65%,#e7f7ff);position:relative;overflow:hidden}.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#7057f5}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;max-width:650px;margin:13px 0}.hero p{color:#62647a;max-width:510px;line-height:1.7}.hero strong{color:var(--purple)}.hero-art{position:absolute;right:7%;top:20%;font-size:105px;opacity:.16;transform:rotate(-12deg)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:34px 0 16px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:9px;overflow:auto;padding:2px 0 14px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;color:#555970;padding:10px 15px;border-radius:999px;font-weight:700;cursor:pointer}.tab.active{background:var(--purple);color:white;border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.product{background:white;border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 7px 22px #27234a08;display:flex;flex-direction:column;min-height:215px}.product-top{display:flex;align-items:center;gap:12px}.app-icon{width:52px;height:52px;border-radius:15px;background:#f5f3ff;object-fit:contain;padding:9px}.app-fallback{display:grid;place-items:center;font-size:23px;font-weight:900;color:var(--purple)}.product h3{margin:0;font-size:15px}.product small{color:var(--muted);display:block;margin-top:4px}.desc{font-size:12px;color:var(--muted);line-height:1.5;margin:13px 0}.bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:850;font-size:14px}.order{border:0;border-radius:11px;background:#eeeaff;color:#5d46df;padding:9px 12px;font-weight:800;cursor:pointer}.order:hover{background:var(--purple);color:white}.empty{grid-column:1/-1;background:white;padding:30px;text-align:center;border-radius:16px;color:var(--muted)}
+.info{margin-top:30px;padding:20px;border:1px solid var(--line);border-radius:18px;background:white;color:var(--muted);font-size:13px;line-height:1.7}.info b{color:var(--ink)}footer{text-align:center;padding:25px;color:#9698aa;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:32px 24px}.hero-art{right:2%;font-size:70px;top:35%}}
+@media(max-width:460px){main{padding:20px 14px 55px}.nav{padding:13px 15px}.grid{gap:10px}.product{padding:12px;min-height:205px}.app-icon{width:43px;height:43px}.product h3{font-size:13px}.price{font-size:12px}.order{padding:8px 9px;font-size:12px}.hero-art{display:none}}
+</style>
 </head>
 <body>
-  <h1>FORTYHN</h1>
-  <p>Premium Digital Store</p>
-</body>
-</html>
+<header><div class="nav"><div class="brand">FORTY<span>HN</span></div><button class="cart" onclick="showCart()">Keranjang <span id="count">0</span></button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">DIGITAL NEEDS, MADE SIMPLE</div><h1>Semua kebutuhan digital, <strong>satu tempat.</strong></h1><p>Temukan layanan aplikasi premium, pulsa, dan kuota internet dengan tampilan simpel dan nyaman.</p><div class="hero-art">✦</div></section>
+<div class="section-head"><div><h2>Jelajahi produk</h2><p>Pilih kategori yang kamu butuhkan</p></div></div>
+<div class="tabs" id="tabs"><button class="tab active" data-cat="all">Semua</button><button class="tab" data-cat="premium">Aplikasi Premium</button><button class="tab" data-cat="pulsa">Pulsa</button><button class="tab" data-cat="data">Kuota Internet</button></div>
+<div class="grid" id="products"></div>
+<div class="info"><b>Informasi pemesanan</b><br>Harga dan ketersediaan produk dapat berubah. Detail paket, masa aktif, serta metode pembayaran akan dikonfirmasi sebelum pesanan diproses. Tambahkan produk ke keranjang untuk membuat daftar pesanan.</div>
+</main>
+<footer>© 2026 FORTYHN Digital Store · Built for your digital needs</footer>
+<script>
+const items=[
+{name:'Netflix',cat:'premium',desc:'Pilihan hiburan film dan serial.',price:'Hubungi admin',logo:'https://cdn.simpleicons.org/netflix/E50914',fallback:'N'},
+{name:'Spotify',cat:'premium',desc:'Musik dan podcast favoritmu.',price:'Hubungi admin',logo:'https://cdn.simpleicons.org/spotify/1DB954',fallback:'S'},
+{name:'YouTube Premium',cat:'premium',desc:'Pengalaman menonton lebih nyaman.',price:'Hubungi admin',logo:'https://cdn.simpleicons.org/youtube/FF0033',fallback:'▶'},
+{name:'Canva Pro',cat:'premium',desc:'Buat desain dan konten kreatif.',price:'Hubungi admin',logo:'https://cdn.simpleicons.org/canva/00C4CC',fallback:'C'},
+{name:'ChatGPT Plus',cat:'premium',desc:'Asisten AI untuk ide dan produktivitas.',price:'Hubungi admin',logo:'https://cdn.simpleicons.org/openai/412991',fallback:'AI'},
+{name:'CapCut Pro',cat:'premium',desc:'Fitur editing video kreatif.',price:'Hubungi admin',logo:'https://cdn.simpleicons.org/capcut/111111',fallback:'剪'},
+{name:'Pulsa semua operator',cat:'pulsa',desc:'Isi pulsa Telkomsel, IM3, XL, Tri, dan lainnya.',price:'Pilih nominal',logo:'',fallback:'＋'},
+{name:'Pulsa Telkomsel',cat:'pulsa',desc:'Pulsa reguler untuk nomor Telkomsel.',price:'Pilih nominal',logo:'',fallback:'T'},
+{name:'Pulsa XL / Axis',cat:'pulsa',desc:'Pulsa reguler XL dan Axis.',price:'Pilih nominal',logo:'',fallback:'X'},
+{name:'Paket Data Telkomsel',cat:'data',desc:'Berbagai pilihan kuota internet.',price:'Pilih paket',logo:'',fallback:'4G'},
+{name:'Paket Data IM3',cat:'data',desc:'Paket internet untuk pengguna IM3.',price:'Pilih paket',logo:'',fallback:'4G'},
+{name:'Paket Data XL / Axis',cat:'data',desc:'Pilihan kuota internet XL dan Axis.',price:'Pilih paket',logo:'',fallback:'4G'}
+];
+let active='all',cart=[];
+const el=document.getElementById('products');
+function render(){const shown=items.map((p,i)=>({...p,i})).filter(p=>active==='all'||p.cat===active);el.innerHTML=shown.map(p=>'<article class="product"><div class="product-top">'+(p.logo?'<img class="app-icon" src="'+p.logo+'" alt="'+p.name+' logo" onerror="this.outerHTML=\'<div class=app-icon app-fallback>'+p.fallback+'</div>\'">':'<div class="app-icon app-fallback">'+p.fallback+'</div>')+'<div><h3>'+p.name+'</h3><small>'+({premium:'Aplikasi Premium',pulsa:'Pulsa',data:'Kuota Internet'}[p.cat])+'</small></div></div><p class="desc">'+p.desc+'</p><div class="bottom"><span class="price">'+p.price+'</span><button class="order" onclick="add('+p.i+')">+ Tambah</button></div></article>').join('')||'<div class="empty">Belum ada produk di kategori ini.</div>'}
+function add(i){cart.push(items[i]);document.getElementById('count').textContent=cart.length}
+function showCart(){if(!cart.length){alert('Keranjang masih kosong. Pilih produk terlebih dahulu.');return}const summary=cart.map((p,i)=>(i+1)+'. '+p.name).join('\n');alert('DAFTAR PESANAN FORTYHN\n\n'+summary+'\n\nHarga dan ketersediaan akan dikonfirmasi admin.');}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.cat;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()}));
+render();
+</script>
+</body></html>
