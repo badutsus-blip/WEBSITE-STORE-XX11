@@ -23,7 +23,7 @@
 <button class="game-pick" onclick="showPage('dice')"><span class="game-pick-icon">🎲</span><span><strong>Dice</strong><small>Lempar dadu virtual</small></span><span class="game-pick-arrow">↗</span></button>
 <button class="game-pick" onclick="showPage('tictactoe')"><span class="game-pick-icon">⭕</span><span><strong>Tic Tac Toe</strong><small>Multiplayer online dengan room</small></span><span class="game-pick-arrow">↗</span></button>
 <button class="game-pick" onclick="showPage('chess')"><span class="game-pick-icon">♟️</span><span><strong>Chess</strong><small>Main catur dua pemain</small></span><span class="game-pick-arrow">↗</span></button>
-</div></section>
+</div><div class="panel" style="padding:18px;border-radius:20px;margin-top:16px"><div class="row" style="justify-content:space-between;align-items:center"><div><div class="eyebrow">ARCADE RANKING</div><h3 style="margin:4px 0">Leaderboard</h3><p class="muted">Poin kemenangan pemain FORTYHN.</p></div><button class="btn" onclick="loadArcadeLeaderboard()">Refresh</button></div><div id="arcadeLeaderboard" class="muted" style="margin-top:12px">Memuat peringkat...</div><small class="muted">Menang +3 poin · Seri +1 poin.</small></div></section>
 <section class="page" id="page-dice"><div class="heading"><div class="eyebrow">FORTYHN ARCADE</div><h1>Dice battle.</h1><p>Pilih lawan AI, pemain lokal, atau multiplayer online.</p></div><div class="gamecard dice-screen"><div class="row" style="justify-content:center"><button class="pill active" onclick="setDiceMode('ai',this)">VS AI</button><button class="pill" onclick="setDiceMode('local',this)">2 Pemain</button><button class="pill" onclick="setDiceMode('online',this)">Online</button></div><div id="diceOnlineTools" hidden><div class="roomtools"><button class="btn primary" onclick="createArcadeRoom('dice')">Buat room</button><input class="field" id="diceRoomInput" placeholder="Kode room" maxlength="6"><button class="btn" onclick="joinArcadeRoom('dice')">Gabung</button><button class="btn" onclick="leaveArcadeRoom()">Keluar</button></div><div class="status" id="diceRoomStatus">Login untuk bermain online.</div></div><div class="row" style="justify-content:center;gap:35px"><div style="text-align:center"><small class="muted" id="diceLabel1">Kamu</small><div class="die" id="die">⚄</div><strong id="diceScore1">0</strong></div><div style="text-align:center"><small class="muted" id="diceLabel2">AI</small><div class="die" id="die2">🎲</div><strong id="diceScore2">0</strong></div></div><div class="status" id="diceStatus">Giliran kamu. Lempar dadu untuk mulai.</div><div class="row" style="justify-content:center"><button class="btn primary" onclick="rollDice()">Lempar dadu</button><button class="btn" onclick="resetDice()">Reset</button></div></div></section>
 <section class="page" id="page-tictactoe"><div class="heading"><div class="eyebrow">FORTYHN ARCADE</div><h1>Tic Tac Toe.</h1><p>Pilih lawan AI atau multiplayer online.</p></div><div class="gamecard"><div class="row" style="justify-content:center;margin-bottom:14px"><button class="pill" id="tttAiBtn" onclick="startTicTacToeAI()">VS AI</button><button class="pill active" id="tttOnlineBtn" onclick="setTttOnline()">Multiplayer online</button></div><div class="roomtools"><button class="btn primary" onclick="createRoom()">Buat room</button><input class="field" id="roomInput" placeholder="Kode room teman" maxlength="6" style="text-transform:uppercase"><button class="btn" onclick="joinRoom()">Gabung room</button><button class="btn" onclick="leaveRoom()">Keluar room</button></div><div class="divider"></div><div class="row"><span class="muted">Room:</span><strong id="roomCode">Belum masuk</strong><button class="small right" onclick="copyRoom()">Salin kode</button></div><div class="status" id="roomStatus">Login akun FORTYHN untuk mengaktifkan multiplayer.</div><div class="board" id="ttt"></div><div class="status" id="tttstatus">Buat atau gabung room untuk mulai</div><div class="row" style="justify-content:center"><button class="btn" onclick="resetOnline()">Mulai ulang</button></div></div>
 <div class="panel" style="padding:17px;border-radius:18px;margin-top:13px"><strong style="font-size:12px">Teman & undangan bermain</strong><p class="muted">Cari username teman lalu kirim permintaan pertemanan.</p><div class="row"><input class="field" id="friendSearch" placeholder="Cari username teman" maxlength="20"><button class="btn primary" onclick="sendFriendRequest()">Tambah</button></div><div class="divider"></div><strong style="font-size:11px">Permintaan masuk</strong><div id="incomingRequests" class="muted" style="margin-top:8px">Login untuk melihat permintaan.</div><div class="divider"></div><strong style="font-size:11px">Undangan bermain masuk</strong><div id="gameInvitesList" class="muted" style="margin-top:8px">Belum ada undangan.</div><div class="divider"></div><strong style="font-size:11px">Teman kamu</strong><div id="friendsList" class="muted" style="margin-top:8px">Belum ada data.</div></div></section>
@@ -346,6 +346,29 @@ const firebaseConfig = {
   measurementId: "G-MMLQLPHR06"
 };
 let fbAuth=null, fbDb=null, currentUser=null;
+let leaderboardSeen=new Set(),chessResultRecorded=false,chessSessionId=0,tttAiResultRecorded=false,tttAiSessionId=0;
+async function recordArcadeResult(game,result,session){
+ if(!currentUser||!fbDb)return;
+ const key=[game,session,currentUser.uid].join(':');if(leaderboardSeen.has(key))return;leaderboardSeen.add(key);
+ try{
+  const p=await fbDb.collection('users').doc(currentUser.uid).get();
+  const username=p.exists?(p.data().username||currentUser.displayName||'Player'):(currentUser.displayName||'Player');
+  const ref=fbDb.collection('arcadeLeaderboard').doc(currentUser.uid);
+  await fbDb.runTransaction(async tx=>{
+   const snap=await tx.get(ref),d=snap.exists?snap.data():{};
+   tx.set(ref,{uid:currentUser.uid,username:username,points:(d.points||0)+(result==='win'?3:result==='draw'?1:0),wins:(d.wins||0)+(result==='win'?1:0),draws:(d.draws||0)+(result==='draw'?1:0),losses:(d.losses||0)+(result==='loss'?1:0),games:(d.games||0)+1,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  });
+  loadArcadeLeaderboard();
+ }catch(e){leaderboardSeen.delete(key);console.warn(e);toast('Skor gagal tersimpan. Periksa aturan Firestore.');}
+}
+async function loadArcadeLeaderboard(){
+ const box=document.getElementById('arcadeLeaderboard');if(!box||!fbDb)return;
+ try{
+  const snap=await fbDb.collection('arcadeLeaderboard').orderBy('points','desc').limit(10).get();box.innerHTML='';
+  if(snap.empty){box.textContent='Belum ada pemain. Menangkan game untuk masuk peringkat.';return;}
+  snap.docs.forEach((doc,i)=>{const d=doc.data(),row=document.createElement('div');row.className='row';row.style.cssText='display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)';const rank=document.createElement('b');rank.textContent='#'+(i+1);const name=document.createElement('span');name.textContent='@'+(d.username||'player');name.style.flex='1';const pts=document.createElement('small');pts.className='muted';pts.textContent=(d.points||0)+' pts · '+(d.wins||0)+' menang';row.append(rank,name,pts);box.append(row);});
+ }catch(e){box.textContent='Leaderboard belum bisa dimuat. Periksa izin baca Firestore.';}
+}
 try {
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   fbAuth=firebase.auth(); fbDb=firebase.firestore();
