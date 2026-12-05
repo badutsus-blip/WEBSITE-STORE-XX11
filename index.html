@@ -234,7 +234,7 @@ async function acceptFriendRequest(id,fromUid){
       const req=fbDb.collection('friendRequests').doc(id),snap=await tx.get(req);
       if(!snap.exists||snap.data().toUid!==currentUser.uid||snap.data().status!=='pending')throw new Error('Permintaan tidak valid.');
       tx.update(req,{status:'accepted'});
-      tx.set(fbDb.collection('friendships').doc(pair),{users:[currentUser.uid,fromUid].sort(),createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      tx.set(fbDb.collection('friendships').doc(pair),{users:[currentUser.uid,fromUid].sort(),requestId:id,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     });
     toast('Sekarang kalian berteman.');
   }catch(e){toast(e.message||'Gagal menerima permintaan.');}
@@ -275,7 +275,7 @@ function watchSocialData(){
       const row=document.createElement('div');row.className='row';row.style.margin='7px 0';
       const label=document.createElement('span');label.textContent='@'+(profile.exists?profile.data().username:'pengguna');label.style.flex='1';
       const invite=document.createElement('button');invite.className='small';invite.textContent='Ajak main';
-      invite.onclick=async()=>{if(!room)return toast('Buat room dulu, lalu bagikan kodenya.');try{await fbDb.collection('gameInvites').add({fromUid:currentUser.uid,toUid:other,roomCode:room,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});toast('Undangan room dikirim. Kode: '+room);}catch(e){toast(e.message||'Undangan gagal dikirim.');}};
+      invite.onclick=async()=>{if(!room)return toast('Buat room dulu, lalu bagikan kodenya.');try{await fbDb.collection('gameInvites').add({fromUid:currentUser.uid,toUid:other,friendshipId:[currentUser.uid,other].sort().join('_'),roomCode:room,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});toast('Undangan room dikirim. Kode: '+room);}catch(e){toast(e.message||'Undangan gagal dikirim.');}};
       row.append(label,invite);box.append(row);
     }
   },e=>{document.getElementById('friendsList').textContent='Gagal memuat teman.';}));
