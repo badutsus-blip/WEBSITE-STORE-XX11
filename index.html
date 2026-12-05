@@ -113,37 +113,42 @@ try{const n=localStorage.getItem('fortyhn_name');if(n){name.value=n;setName(n)}}
 /* Searchable, keyless public music catalog using Internet Archive's public endpoints. */
 let archiveMusicBusy=false,archiveCurrentTrack=null;
 function safeText(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function searchArchiveMusic(){
- const query=document.getElementById('archiveMusicQuery').value.trim(),box=document.getElementById('archiveMusicResults'),hint=document.getElementById('archiveMusicHint');
+async async function searchArchiveMusic(){
+ const query=document.getElementById('archiveMusicQuery').value.trim();
+ const box=document.getElementById('archiveMusicResults'),hint=document.getElementById('archiveMusicHint');
  if(!query)return toast('Masukkan judul, artis, atau genre.');
- if(archiveMusicBusy)return;archiveMusicBusy=true;box.innerHTML='';hint.textContent='Mencari musik...';
+ if(archiveMusicBusy)return;
+ archiveMusicBusy=true;box.innerHTML='';hint.textContent='Mencari musik...';
  try{
-  const terms=query.replace(/["\\]/g,' ').trim().split(/\s+/).filter(Boolean).map(x=>'('+x+')').join(' AND ');
-  const q='mediatype:audio AND ('+terms+')';
-  const url='https://archive.org/advancedsearch.php?'+new URLSearchParams({q:q,fl:'identifier,title,creator,year',rows:'18',page:'1',output:'json'});
-  const response=await fetch(url);if(!response.ok)throw new Error('Katalog musik tidak merespons.');
+  const params=new URLSearchParams({q:'mediatype:audio AND '+query,fl:'identifier,title,creator,year',rows:'20',page:'1',output:'json'});
+  const response=await fetch('https://archive.org/advancedsearch.php?'+params.toString());
+  if(!response.ok)throw new Error('Katalog musik tidak merespons.');
   const data=await response.json(),docs=(data.response&&data.response.docs)||[];
-  if(!docs.length){hint.textContent='Belum ada hasil. Coba kata kunci yang lebih umum.';return;}
-  let count=0;
+  if(!docs.length){hint.textContent='Belum ada hasil. Coba kata kunci lebih umum.';return;}
+  let shown=0;
   for(const doc of docs){
    try{
-    const metaResponse=await fetch('https://archive.org/metadata/'+encodeURIComponent(doc.identifier));
-    if(!metaResponse.ok)continue;
-    const meta=await metaResponse.json(),m=meta.metadata||{},license=String(m.licenseurl||m.license||m.rights||'');
+    const mr=await fetch('https://archive.org/metadata/'+encodeURIComponent(doc.identifier));
+    if(!mr.ok)continue;
+    const meta=await mr.json(),m=meta.metadata||{},license=String(m.licenseurl||m.license||m.rights||'');
     const allowed=/creativecommons\.org\/(licenses\/(by|by-sa)\/|publicdomain\/zero|publicdomain\/mark)/i.test(license);
     if(!allowed)continue;
     const files=(meta.files||[]).filter(f=>/\.(mp3|ogg|oga)$/i.test(f.name||'')&&Number(f.size||0)>5000);
     if(!files.length)continue;
-    files.sort((a,b)=>Number(a.size||0)-Number(b.size||0));
-    const file=files[0],track={id:doc.identifier,title:m.title||doc.title||'Untitled',artist:m.creator||doc.creator||'Independent artist',license:license,file:file.name};
+    files.sort((x,y)=>Number(x.size||0)-Number(y.size||0));
+    const track={id:doc.identifier,title:m.title||doc.title||'Untitled',artist:m.creator||doc.creator||'Independent artist',license:license,file:files[0].name};
     const row=document.createElement('div');row.className='panel';row.style.cssText='padding:12px;border-radius:14px;display:flex;align-items:center;gap:10px';
-    const info=document.createElement('div');info.style.flex='1';const title=document.createElement('strong');title.textContent=track.title;const artist=document.createElement('div');artist.className='muted';artist.textContent=track.artist;const lic=document.createElement('small');lic.className='muted';lic.textContent=license.includes('publicdomain')?'Public Domain':'Creative Commons';
-    info.append(title,artist,lic);const play=document.createElement('button');play.className='btn primary';play.textContent='▶ Play';play.onclick=()=>playArchiveTrack(track);
-    row.append(info,play);box.append(row);count++;
-   }catch(e){console.warn('Skip archive result',e);}
+    const info=document.createElement('div');info.style.flex='1';
+    const title=document.createElement('strong');title.textContent=track.title;
+    const artist=document.createElement('div');artist.className='muted';artist.textContent=track.artist;
+    const badge=document.createElement('small');badge.className='muted';badge.textContent='Creative Commons / Public Domain';
+    info.append(title,artist,badge);
+    const play=document.createElement('button');play.className='btn primary';play.textContent='▶ Play';play.onclick=()=>playArchiveTrack(track);
+    row.append(info,play);box.append(row);shown++;
+   }catch(e){console.warn('Skip archive item',e);}
   }
-  hint.textContent=count?count+' musik berlisensi yang cocok ditemukan.':'Hasil ditemukan, tetapi tidak ada file audio dengan lisensi yang cocok. Coba kata kunci lain.';
- }catch(e){hint.textContent='Pencarian gagal. Coba lagi atau periksa koneksi internet.';toast(e.message||'Gagal mencari musik.');}
+  hint.textContent=shown?shown+' hasil berlisensi ditampilkan.':'Tidak ada file yang memenuhi filter lisensi. Coba kata kunci lain.';
+ }catch(e){hint.textContent='Pencarian gagal. Periksa koneksi dan coba lagi.';toast(e.message||'Gagal mencari musik.');}
  finally{archiveMusicBusy=false;}
 }
 function playArchiveTrack(track){
