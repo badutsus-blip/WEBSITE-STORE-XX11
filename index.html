@@ -217,11 +217,12 @@ async function sendFriendRequest(){
     const toUid=found.data().uid;
     if(toUid===currentUser.uid)return toast('Itu username akun kamu sendiri.');
     const pair=[currentUser.uid,toUid].sort().join('_');
-    const friendship=await fbDb.collection('friendships').doc(pair).get();
-    if(friendship.exists)return toast('Kalian sudah berteman.');
-    const existing=await fbDb.collection('friendRequests').where('fromUid','==',currentUser.uid).where('toUid','==',toUid).where('status','==','pending').limit(1).get();
-    if(!existing.empty)return toast('Permintaan sudah dikirim.');
-    await fbDb.collection('friendRequests').add({fromUid:currentUser.uid,toUid:toUid,fromUsername:(await fbDb.collection('users').doc(currentUser.uid).get()).data()?.username||'',toUsername:username,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    if((await fbDb.collection('friendships').doc(pair).get()).exists)return toast('Kalian sudah berteman.');
+    const reqRef=fbDb.collection('friendRequests').doc(pair);
+    const existing=await reqRef.get();
+    if(existing.exists&&existing.data().status==='pending')return toast('Permintaan sudah dikirim atau menunggu respons.');
+    if(existing.exists&&existing.data().status==='accepted')return toast('Kalian sudah berteman.');
+    await reqRef.set({fromUid:currentUser.uid,toUid:toUid,fromUsername:(await fbDb.collection('users').doc(currentUser.uid).get()).data()?.username||'',toUsername:username,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     toast('Permintaan pertemanan terkirim.');
   }catch(e){toast(e.message||'Gagal mengirim permintaan.');}
 }
