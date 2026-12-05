@@ -28,7 +28,7 @@
 <section class="page" id="page-tictactoe"><div class="heading"><div class="eyebrow">FORTYHN ARCADE</div><h1>Tic Tac Toe.</h1><p>Pilih lawan AI atau multiplayer online.</p></div><div class="gamecard"><div class="row" style="justify-content:center;margin-bottom:14px"><button class="pill" id="tttAiBtn" onclick="startTicTacToeAI()">VS AI</button><button class="pill active" id="tttOnlineBtn" onclick="setTttOnline()">Multiplayer online</button></div><div class="roomtools"><button class="btn primary" onclick="createRoom()">Buat room</button><input class="field" id="roomInput" placeholder="Kode room teman" maxlength="6" style="text-transform:uppercase"><button class="btn" onclick="joinRoom()">Gabung room</button><button class="btn" onclick="leaveRoom()">Keluar room</button></div><div class="divider"></div><div class="row"><span class="muted">Room:</span><strong id="roomCode">Belum masuk</strong><button class="small right" onclick="copyRoom()">Salin kode</button></div><div class="status" id="roomStatus">Login akun FORTYHN untuk mengaktifkan multiplayer.</div><div class="board" id="ttt"></div><div class="status" id="tttstatus">Buat atau gabung room untuk mulai</div><div class="row" style="justify-content:center"><button class="btn" onclick="resetOnline()">Mulai ulang</button></div></div>
 <div class="panel" style="padding:17px;border-radius:18px;margin-top:13px"><strong style="font-size:12px">Teman & undangan bermain</strong><p class="muted">Cari username teman lalu kirim permintaan pertemanan.</p><div class="row"><input class="field" id="friendSearch" placeholder="Cari username teman" maxlength="20"><button class="btn primary" onclick="sendFriendRequest()">Tambah</button></div><div class="divider"></div><strong style="font-size:11px">Permintaan masuk</strong><div id="incomingRequests" class="muted" style="margin-top:8px">Login untuk melihat permintaan.</div><div class="divider"></div><strong style="font-size:11px">Undangan bermain masuk</strong><div id="gameInvitesList" class="muted" style="margin-top:8px">Belum ada undangan.</div><div class="divider"></div><strong style="font-size:11px">Teman kamu</strong><div id="friendsList" class="muted" style="margin-top:8px">Belum ada data.</div></div></section>
 <section class="page" id="page-chess"><div class="heading"><div class="eyebrow">CLASSIC BOARD</div><h1>Chess.</h1><p>Main melawan AI, dua pemain satu perangkat, atau online.</p></div><div class="gamecard chess-card"><div class="row" style="justify-content:center;margin-bottom:12px"><button class="pill active" onclick="setChessMode('ai',this)">VS AI</button><button class="pill" onclick="setChessMode('local',this)">2 Pemain</button><button class="pill" onclick="setChessMode('online',this)">Online</button></div><div id="chessOnlineTools" hidden><div class="roomtools"><button class="btn primary" onclick="createArcadeRoom('chess')">Buat room</button><input class="field" id="chessRoomInput" placeholder="Kode room" maxlength="6"><button class="btn" onclick="joinArcadeRoom('chess')">Gabung</button><button class="btn" onclick="leaveArcadeRoom()">Keluar</button></div><div class="status" id="chessRoomStatus">Login untuk bermain online.</div></div><div class="chess-status" id="chessStatus">Putih jalan.</div><div class="chess-board" id="chessBoard" aria-label="Papan catur"></div><div class="row chess-controls"><button class="btn" onclick="undoChess()">Undo</button><button class="btn" onclick="restartChess()">Mulai ulang</button></div><div class="muted" id="chessMessage">Pilih salah satu bidak untuk melihat langkah yang sah.</div></div></section>
-<section class="page" id="page-music"><div class="heading"><div class="eyebrow">FORTYHN SOUND</div><h1>Ambient room.</h1><p>Musik instrumental original dibuat langsung oleh browser. Tidak memakai YouTube API.</p></div><div class="musicbox"><div style="font-size:46px;text-align:center;margin:18px">♫</div><h3 style="text-align:center">Midnight in FORTYHN</h3><p class="muted" style="text-align:center">Ambient elektronik santai · dibuat secara procedural</p><div class="row" style="justify-content:center;margin:18px 0"><button class="btn primary" id="musicPlay" onclick="toggleAmbient()">▶ Putar musik</button><button class="btn" onclick="changeAmbient()">Ganti suasana</button></div><label class="muted" for="musicVolume">Volume</label><input id="musicVolume" type="range" min="0" max="0.35" step="0.01" value="0.12" style="width:100%" oninput="setAmbientVolume(this.value)"><div class="muted" id="musicHint" style="text-align:center;margin-top:12px">Tekan Putar musik. Audio mulai setelah disentuh karena aturan browser.</div></div></section>
+<section class="page" id="page-music"><div class="heading"><div class="eyebrow">FORTYHN MUSIC</div><h1>Music discovery.</h1><p>Cari musik independen dan putar preview langsung. Tanpa API key dan tanpa akun Spotify.</p></div><div class="musicbox"><div class="musicinput"><input class="field" id="archiveMusicQuery" placeholder="Cari judul, artis, atau genre..." onkeydown="if(event.key==='Enter')searchArchiveMusic()"><button class="btn primary" id="archiveSearchBtn" onclick="searchArchiveMusic()">Cari musik</button></div><div class="muted" id="archiveMusicHint">Katalog musik berlisensi Creative Commons dari Internet Archive.</div><div id="archiveMusicResults" style="display:grid;gap:10px;margin:14px 0"></div><div class="panel" style="padding:14px;border-radius:16px"><strong id="archiveNowTitle">Belum ada lagu diputar</strong><div class="muted" id="archiveNowArtist" style="margin:5px 0 10px">Pilih musik dari hasil pencarian.</div><audio id="archiveAudio" controls preload="none" style="width:100%"></audio><small class="muted" id="archiveLicense"></small></div><p class="muted" style="margin-top:12px">Katalog ini berisi musik arsip/independen, bukan katalog lagu komersial seperti Spotify. Periksa atribusi lisensi sebelum menggunakan musik di konten atau proyek komersial.</p></div></section>
 <section class="page" id="page-profile"><div class="heading"><div class="eyebrow">PERSONAL SPACE</div><h1>Your profile.</h1><p>Atur username dan akun FORTYHN kamu.</p></div><div class="profile"><div class="pic" id="initial">F</div><div><h3 id="welcome">Welcome to FORTYHN</h3><p class="muted">Username akun tersimpan di Firebase; nama tampilan lokal tetap bisa diubah.</p><input class="field" id="name" maxlength="24" placeholder="Nama panggilan"><button class="btn primary" onclick="saveName()">Simpan profil</button></div></div>
 <div class="panel" style="padding:20px;border-radius:22px;margin-top:15px">
   <div class="eyebrow">FORTYHN ACCOUNT</div><h3 style="margin:8px 0">Login & multiplayer identity</h3>
@@ -89,13 +89,50 @@ function setName(n){welcome.textContent='Welcome, '+n;initial.textContent=n[0].t
 function saveName(){const n=name.value.trim();if(!n)return toast('Masukkan nama dulu.');localStorage.setItem('fortyhn_name',n);setName(n);toast('Profil tersimpan.')}
 try{const n=localStorage.getItem('fortyhn_name');if(n){name.value=n;setName(n)}}catch(e){}
 
-/* Original procedural ambient music. No YouTube API or external track. */
-let ambientCtx=null, ambientNodes=[], ambientOn=false, ambientPreset=0, ambientMaster=null;
-const ambientPresets=[{name:'Midnight in FORTYHN',notes:[110,164.81,220,261.63]},{name:'Neon Rain',notes:[98,146.83,196,246.94]},{name:'Soft Horizon',notes:[130.81,196,261.63,329.63]}];
-function stopAmbient(){ambientNodes.forEach(n=>{try{if(n.stop)n.stop();if(n.disconnect)n.disconnect();}catch(e){}});ambientNodes=[];ambientOn=false;const b=document.getElementById('musicPlay');if(b)b.textContent='▶ Putar musik';}
-function toggleAmbient(){if(ambientOn){stopAmbient();return;}try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return toast('Browser ini belum mendukung Web Audio.');ambientCtx=ambientCtx||new AC();if(ambientCtx.state==='suspended')ambientCtx.resume();ambientMaster=ambientCtx.createGain();ambientMaster.gain.value=Number(document.getElementById('musicVolume').value);ambientMaster.connect(ambientCtx.destination);ambientPresets[ambientPreset].notes.forEach((hz,i)=>{const osc=ambientCtx.createOscillator(),gain=ambientCtx.createGain(),filter=ambientCtx.createBiquadFilter();osc.type=i===0?'sine':'triangle';osc.frequency.value=hz;filter.type='lowpass';filter.frequency.value=850;gain.gain.value=i===0?0.22:0.075;osc.connect(filter);filter.connect(gain);gain.connect(ambientMaster);osc.start();ambientNodes.push(osc,gain,filter);});ambientOn=true;document.getElementById('musicPlay').textContent='Ⅱ Jeda musik';document.getElementById('musicHint').textContent='Memutar '+ambientPresets[ambientPreset].name+'. Tab harus tetap terbuka.';}catch(e){toast('Audio tidak bisa dijalankan di browser ini.');}}
-function changeAmbient(){ambientPreset=(ambientPreset+1)%ambientPresets.length;const h=document.querySelector('#page-music h3');if(h)h.textContent=ambientPresets[ambientPreset].name;if(ambientOn){stopAmbient();toggleAmbient();}}
-function setAmbientVolume(v){if(ambientMaster)ambientMaster.gain.value=Number(v);}
+/* Searchable, keyless public music catalog using Internet Archive's public endpoints. */
+let archiveMusicBusy=false,archiveCurrentTrack=null;
+function safeText(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function searchArchiveMusic(){
+ const query=document.getElementById('archiveMusicQuery').value.trim(),box=document.getElementById('archiveMusicResults'),hint=document.getElementById('archiveMusicHint');
+ if(!query)return toast('Masukkan judul, artis, atau genre.');
+ if(archiveMusicBusy)return;archiveMusicBusy=true;box.innerHTML='';hint.textContent='Mencari musik...';
+ try{
+  const terms=query.replace(/["\\]/g,' ').trim().split(/\s+/).filter(Boolean).map(x=>'('+x+')').join(' AND ');
+  const q='mediatype:audio AND ('+terms+')';
+  const url='https://archive.org/advancedsearch.php?'+new URLSearchParams({q:q,fl:'identifier,title,creator,year',rows:'18',page:'1',output:'json'});
+  const response=await fetch(url);if(!response.ok)throw new Error('Katalog musik tidak merespons.');
+  const data=await response.json(),docs=(data.response&&data.response.docs)||[];
+  if(!docs.length){hint.textContent='Belum ada hasil. Coba kata kunci yang lebih umum.';return;}
+  let count=0;
+  for(const doc of docs){
+   try{
+    const metaResponse=await fetch('https://archive.org/metadata/'+encodeURIComponent(doc.identifier));
+    if(!metaResponse.ok)continue;
+    const meta=await metaResponse.json(),m=meta.metadata||{},license=String(m.licenseurl||m.license||m.rights||'');
+    const allowed=/creativecommons\.org\/(licenses\/(by|by-sa)\/|publicdomain\/zero|publicdomain\/mark)/i.test(license);
+    if(!allowed)continue;
+    const files=(meta.files||[]).filter(f=>/\.(mp3|ogg|oga)$/i.test(f.name||'')&&Number(f.size||0)>5000);
+    if(!files.length)continue;
+    files.sort((a,b)=>Number(a.size||0)-Number(b.size||0));
+    const file=files[0],track={id:doc.identifier,title:m.title||doc.title||'Untitled',artist:m.creator||doc.creator||'Independent artist',license:license,file:file.name};
+    const row=document.createElement('div');row.className='panel';row.style.cssText='padding:12px;border-radius:14px;display:flex;align-items:center;gap:10px';
+    const info=document.createElement('div');info.style.flex='1';const title=document.createElement('strong');title.textContent=track.title;const artist=document.createElement('div');artist.className='muted';artist.textContent=track.artist;const lic=document.createElement('small');lic.className='muted';lic.textContent=license.includes('publicdomain')?'Public Domain':'Creative Commons';
+    info.append(title,artist,lic);const play=document.createElement('button');play.className='btn primary';play.textContent='▶ Play';play.onclick=()=>playArchiveTrack(track);
+    row.append(info,play);box.append(row);count++;
+   }catch(e){console.warn('Skip archive result',e);}
+  }
+  hint.textContent=count?count+' musik berlisensi yang cocok ditemukan.':'Hasil ditemukan, tetapi tidak ada file audio dengan lisensi yang cocok. Coba kata kunci lain.';
+ }catch(e){hint.textContent='Pencarian gagal. Coba lagi atau periksa koneksi internet.';toast(e.message||'Gagal mencari musik.');}
+ finally{archiveMusicBusy=false;}
+}
+function playArchiveTrack(track){
+ const audio=document.getElementById('archiveAudio');
+ const url='https://archive.org/download/'+encodeURIComponent(track.id)+'/'+track.file.split('/').map(encodeURIComponent).join('/');
+ archiveCurrentTrack=track;audio.src=url;audio.play().then(()=>{}).catch(()=>toast('Audio belum bisa diputar. Coba tekan Play pada pemutar.'));
+ document.getElementById('archiveNowTitle').textContent=track.title;
+ document.getElementById('archiveNowArtist').textContent=track.artist;
+ document.getElementById('archiveLicense').textContent='Lisensi: '+track.license+' · Sumber: Internet Archive';
+}
 
 
 let room='',myMark='',board=Array(9).fill(''),turn='X',roomUnsub=null,roomRef=null,gameBusy=false,tttMode='online',tttAiBusy=false;
