@@ -83,7 +83,28 @@ const diceFaces=['⚀','⚁','⚂','⚃','⚄','⚅'];
 function setDiceMode(mode,button){diceMode=mode;document.querySelectorAll('#page-dice .pill').forEach(x=>x.classList.remove('active'));button.classList.add('active');document.getElementById('diceOnlineTools').hidden=mode!=='online';if(mode!=='online'&&arcadeKind==='dice')leaveArcadeRoom();resetDice();}
 function paintDice(){document.getElementById('diceScore1').textContent=diceScores[0];document.getElementById('diceScore2').textContent=diceScores[1];}
 function resetDice(){if(diceMode==='online'&&arcadeRoomRef){resetArcadeDice();return;}diceMatchId++;diceResultRecorded=false;diceScores=[0,0];diceLocalTurn=0;diceBusy=false;document.getElementById('die').textContent='⚄';document.getElementById('die2').textContent='🎲';paintDice();document.getElementById('diceStatus').textContent='Giliran '+(diceMode==='local'?'Pemain 1':'kamu')+'.';}
-function rollDice(){if(diceBusy)return;if(diceMode==='online'){rollArcadeDice();return;}const index=diceMode==='local'?diceLocalTurn:0,roll=Math.floor(Math.random()*6)+1;document.getElementById(index===0?'die':'die2').textContent=diceFaces[roll-1];diceScores[index]+=roll;paintDice();if(diceMode==='ai'){diceBusy=true;document.getElementById('diceStatus').textContent='AI sedang melempar...';setTimeout(()=>{const ai=Math.floor(Math.random()*6)+1;document.getElementById('die2').textContent=diceFaces[ai-1];diceScores[1]+=ai;paintDice();if(Math.max(diceScores[0],diceScores[1])>=30&&!diceResultRecorded){diceResultRecorded=true;const result=diceScores[0]===diceScores[1]?'draw':diceScores[0]>diceScores[1]?'win':'loss';recordArcadeResult('Dice',result,'ai-'+diceMatchId);document.getElementById('diceStatus').textContent=result==='win'?'Kamu menang!':result==='loss'?'AI menang!':'Seri!';}else{document.getElementById('diceStatus').textContent=diceScores[0]===diceScores[1]?'Skor sementara seri!':diceScores[0]>diceScores[1]?'Kamu unggul!':'AI unggul!';}diceBusy=false;},550);}else{diceLocalTurn=1-diceLocalTurn;document.getElementById('diceStatus').textContent='Giliran Pemain '+(diceLocalTurn+1)+'.';}}
+function rollDice(){
+ if(diceBusy)return;
+ if(diceMode==='online'){rollArcadeDice();return;}
+ const index=diceMode==='local'?diceLocalTurn:0,roll=Math.floor(Math.random()*6)+1;
+ document.getElementById(index===0?'die':'die2').textContent=diceFaces[roll-1];
+ diceScores[index]+=roll;paintDice();
+ if(diceMode==='ai'){
+  diceBusy=true;document.getElementById('diceStatus').textContent='AI sedang melempar...';
+  setTimeout(()=>{
+   const ai=Math.floor(Math.random()*6)+1;document.getElementById('die2').textContent=diceFaces[ai-1];diceScores[1]+=ai;paintDice();
+   if(Math.max(diceScores[0],diceScores[1])>=30&&!diceResultRecorded){
+    diceResultRecorded=true;const result=diceScores[0]===diceScores[1]?'draw':diceScores[0]>diceScores[1]?'win':'loss';
+    recordArcadeResult('Dice',result,'ai-'+diceMatchId);
+    document.getElementById('diceStatus').textContent=result==='win'?'Kamu menang!':result==='loss'?'AI menang!':'Seri!';
+   }else document.getElementById('diceStatus').textContent=diceScores[0]===diceScores[1]?'Skor sementara seri!':diceScores[0]>diceScores[1]?'Kamu unggul!':'AI unggul!';
+   diceBusy=false;
+  },550);
+ }else{
+  if(diceScores[index]>=30){document.getElementById('diceStatus').textContent='Pemain '+(index+1)+' menang! Tekan Reset untuk main lagi.';diceBusy=true;return;}
+  diceLocalTurn=1-diceLocalTurn;document.getElementById('diceStatus').textContent='Giliran Pemain '+(diceLocalTurn+1)+'.';
+ }
+}
 
 function setName(n){welcome.textContent='Welcome, '+n;initial.textContent=n[0].toUpperCase();topAvatar.textContent=n[0].toUpperCase()}
 function saveName(){const n=name.value.trim();if(!n)return toast('Masukkan nama dulu.');localStorage.setItem('fortyhn_name',n);setName(n);toast('Profil tersimpan.')}
