@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a12"><title>FORTYHN — Digital Universe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#090a12;--panel:#141522cc;--line:#ffffff19;--text:#f7f7fc;--muted:#a1a3b8;--purple:#bca4ff;--cyan:#84e8dc;--pink:#f1a7d7}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#35265d 0,transparent 38%),radial-gradient(ellipse at 95% 75%,#12383d 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh}.top{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1180px;padding:0 28px;margin:auto}.brand{font:800 25px Manrope;letter-spacing:-1.5px;color:white;text-decoration:none}.brand b{color:var(--purple)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted)}.avatar{border:0;width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,var(--purple),var(--cyan));color:#151322;font-weight:900}.layout{max-width:1180px;margin:auto;padding:8px 28px 40px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:25px}.side{align-self:start;position:sticky;top:20px;padding:15px;border:1px solid var(--line);border-radius:25px;background:#ffffff08;backdrop-filter:blur(22px)}.side-label{font-size:9px;letter-spacing:2px;color:#898ba1;padding:12px 12px 8px}.navbtn{width:100%;display:flex;align-items:center;gap:12px;border:1px solid transparent;background:transparent;padding:12px;border-radius:15px;text-align:left;color:#b7b8c8;margin:3px 0}.navbtn:hover{background:#ffffff0a}.navbtn.active{background:linear-gradient(110deg,#c3adff24,#83e6df13);border-color:#c5b2ff44;color:#fff}.navicon{width:37px;height:37px;border-radius:12px;background:#ffffff0c;display:grid;place-items:center;flex:none}.navicon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.navcopy strong{display:block;font-size:12px}.navcopy small{display:block;font-size:9px;color:#9395aa;margin-top:3px}.side-foot{border-top:1px solid var(--line);margin-top:14px;padding:15px 10px 5px;font-size:10px;color:#85879b;line-height:1.7}.content{min-width:0}.page{display:none;animation:enter .24s ease}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.hero,.panel,.tile,.product,.gamecard,.profile,.musicbox{border:1px solid var(--line);background:linear-gradient(145deg,#ffffff12,#ffffff05);backdrop-filter:blur(24px);box-shadow:0 18px 60px #0003,inset 0 1px #ffffff0b}.hero{border-radius:30px;padding:44px;min-height:350px;position:relative;overflow:hidden;display:flex;align-items:center}.hero:after{content:"";position:absolute;width:330px;height:330px;right:4%;top:4%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff9,#c3adff88 18%,#765cc455 46%,transparent 72%);filter:blur(1px)}.hero-copy{position:relative;z-index:1;max-width:560px}.eyebrow{font-size:10px;letter-spacing:2.3px;color:var(--cyan);font-weight:800}.hero h1{font:700 clamp(44px,6vw,72px)/1 Manrope;letter-spacing:-4px;margin:20px 0 15px}.gradient{background:linear-gradient(100deg,#d2c4ff,#8de9df);color:transparent;background-clip:text}.hero p{color:#c1c2d1;font-size:13px;line-height:1.8;max-width:430px}.actions,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:99px;padding:11px 17px;background:#ffffff0b;font-size:11px;font-weight:700}.btn.primary{background:#f2edff;color:#1b1728;border-color:transparent}.btn:disabled{opacity:.45;cursor:not-allowed}.heading{margin:28px 0 16px}.heading h1{font:700 32px Manrope;letter-spacing:-1.4px;margin:7px 0}.heading p,.muted{font-size:11px;color:var(--muted);line-height:1.7}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{border-radius:22px;padding:19px;cursor:pointer;transition:.2s}.tile:hover,.product:hover{transform:translateY(-3px);border-color:#c7b5ff66}.tileicon{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:#ffffff10;margin-bottom:15px}.tileicon svg{width:23px;height:23px;stroke:var(--purple);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tile h3{font:700 16px Manrope;margin:0 0 5px}.tile p{font-size:10px;color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{padding:15px;border-radius:17px;border:1px solid var(--line);background:#ffffff08}.stat b{display:block;font:700 20px Manrope}.stat small{color:var(--muted);font-size:9px}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:#ffffff08;color:var(--muted);font-size:10px}.pill.active{background:#f2edff;color:#211b30}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.product{border-radius:19px;padding:15px;transition:.2s}.producticon{height:70px;border-radius:15px;background:linear-gradient(135deg,#ffffff15,#ffffff05);display:grid;place-items:center;font-size:31px;margin-bottom:13px}.product h3{font-size:12px;margin:0 0 5px}.product p{font-size:9px;color:var(--muted);min-height:27px;margin:0 0 12px;line-height:1.5}.productfoot{display:flex;justify-content:space-between;align-items:center}.price{font-size:9px;color:var(--cyan);font-weight:700}.small{border:1px solid var(--line);border-radius:99px;background:#ffffff0b;padding:7px 10px;font-size:9px}.gamesgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gamecard{border-radius:22px;padding:19px}.gamecard h3{font:700 16px Manrope;margin:0 0 5px}.gamecard p{font-size:10px;color:var(--muted);line-height:1.6}.die{text-align:center;font-size:66px;margin:15px}.board{display:grid;grid-template-columns:repeat(3, minmax(55px,72px));gap:7px;justify-content:center;margin:17px auto}.board button{aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:#ffffff0a;font-size:26px}.status{text-align:center;color:var(--muted);font-size:10px;margin:9px}.field{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:#080912aa;color:white;outline:none;font-size:11px}.field:focus{border-color:#bca4ff99}.roomtools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.roomtools .field{grid-column:span 2}.divider{height:1px;background:var(--line);margin:14px 0}.musicbox{border-radius:24px;padding:20px}.musicinput{display:flex;gap:8px;margin:13px 0}.musicinput input{flex:1;min-width:0}.embed{width:100%;border:0;border-radius:16px;overflow:hidden;background:#080912;min-height:200px;aspect-ratio:16/9}.embed iframe{width:100%;height:100%;min-height:200px;border:0}.musicchoice{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid var(--line);background:#ffffff08;border-radius:17px;padding:15px;text-align:left}.choice strong{display:block;font-size:12px}.choice small{font-size:9px;color:var(--muted)}.profile{border-radius:23px;padding:22px;display:flex;gap:17px;align-items:center}.pic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--purple),var(--cyan));color:#151322;font-size:24px;font-weight:900;flex:none}.profile input{max-width:300px;margin:10px 0}.toast{position:fixed;z-index:60;bottom:25px;left:50%;transform:translate(-50%,15px);opacity:0;background:#f2edff;color:#181426;border-radius:99px;padding:11px 16px;font-size:11px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.modal{display:none;position:fixed;inset:0;z-index:50;background:#0009;backdrop-filter:blur(8px);place-items:center;padding:18px}.modal.show{display:grid}.modalbox{width:min(390px,100%);padding:23px;border:1px solid var(--line);border-radius:24px;background:#171725}.modalbox p{font-size:11px;color:var(--muted);line-height:1.6}.modalbox input{margin:8px 0}.right{margin-left:auto}.footer{font-size:9px;color:#77798c;text-align:center;padding:28px 0}.mobilebar{display:none}
 @media(max-width:800px){.layout{grid-template-columns:1fr;padding:0 16px 95px}.side{display:none}.top{padding:0 17px}.tag{display:none}.mobilebar{position:fixed;z-index:30;display:flex;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));padding:7px;border:1px solid #ffffff24;border-radius:22px;background:#171724eF;backdrop-filter:blur(25px);justify-content:space-around}.mobilebar .navbtn{width:auto;display:grid;justify-items:center;gap:3px;padding:7px 10px;margin:0;min-width:0}.mobilebar .navicon{width:31px;height:29px;background:transparent}.mobilebar .navcopy strong{font-size:9px}.mobilebar .navcopy small{display:none}.hero{padding:30px 24px;min-height:320px}.hero:after{right:-110px;opacity:.45}.hero h1{font-size:52px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -19,7 +22,22 @@
 <article class="gamecard"><h3>⭕ Tic Tac Toe Online</h3><p>Buat room atau masukkan kode room teman. Pemain pertama X, pemain kedua O.</p><div class="roomtools"><button class="btn primary" onclick="createRoom()">Buat room</button><input class="field" id="roomInput" placeholder="Kode room teman" maxlength="6" style="text-transform:uppercase"><button class="btn" onclick="joinRoom()">Gabung room</button><button class="btn" onclick="leaveRoom()">Keluar</button></div><div class="divider"></div><div class="row"><span class="muted">Room:</span><strong id="roomCode">Belum masuk</strong><button class="small right" onclick="copyRoom()">Salin kode</button></div><div class="status" id="roomStatus">Atur koneksi Supabase untuk mengaktifkan multiplayer.</div><div class="board" id="ttt"></div><div class="status" id="tttstatus">Buat atau gabung room untuk mulai</div><div class="row" style="justify-content:center"><button class="btn" onclick="resetOnline()">Rematch</button></div></article></div>
 <div class="panel" style="padding:17px;border-radius:18px;margin-top:13px"><strong style="font-size:12px">Setup multiplayer (sekali saja)</strong><p class="muted">Supabase dipakai untuk komunikasi real-time. Buat project gratis di Supabase, lalu masukkan Project URL dan anon/public key di pengaturan koneksi di bawah. Jangan pernah masukkan service_role key.</p><button class="btn" onclick="document.getElementById('supabaseSetup').hidden=!document.getElementById('supabaseSetup').hidden">Pengaturan koneksi</button><div id="supabaseSetup" hidden style="margin-top:12px"><input class="field" id="sbUrl" placeholder="https://xxxx.supabase.co"><input class="field" id="sbKey" placeholder="Supabase anon / publishable key" style="margin-top:8px"><button class="btn primary" style="margin-top:8px" onclick="saveSupabase()">Simpan koneksi</button><p class="muted">Kredensial publik ini tersimpan di browser perangkat ini. Untuk live production, batasi akses project sesuai kebutuhan.</p><a href="https://supabase.com/dashboard" target="_blank" rel="noopener" style="font-size:10px;color:var(--cyan)">Buka Supabase Dashboard ↗</a></div></div></section>
 <section class="page" id="page-music"><div class="heading"><div class="eyebrow">LISTENING ROOM</div><h1>Your music, online.</h1><p>Putar musik melalui player resmi YouTube atau Spotify. Cari lagu di platformnya, lalu tempel link di sini.</p></div><div class="musicbox"><div class="musicchoice"><button class="choice" onclick="setMusicMode('youtube')"><strong>▶ YouTube</strong><small>Video & music player</small></button><button class="choice" onclick="setMusicMode('spotify')"><strong>◉ Spotify</strong><small>Official Spotify embed</small></button></div><div class="musicinput"><input class="field" id="musicUrl" placeholder="Tempel link YouTube atau Spotify di sini"><button class="btn primary" onclick="loadMusic()">Putar</button></div><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="muted" id="musicHint">Pilih YouTube atau Spotify lalu tempel link lagu.</span><button class="small" onclick="searchMusic()">Cari lagu ↗</button></div><div class="embed" id="musicEmbed" style="display:grid;place-items:center;color:#88899d;font-size:11px">Player akan muncul di sini</div><p class="muted">Catatan: pemutaran mengikuti aturan resmi YouTube/Spotify. Beberapa fitur atau lagu mungkin meminta login, dan pemutaran di background bergantung pada aplikasi/akun platform.</p></div></section>
-<section class="page" id="page-profile"><div class="heading"><div class="eyebrow">PERSONAL SPACE</div><h1>Your profile.</h1><p>Atur nama tampilan di perangkat ini.</p></div><div class="profile"><div class="pic" id="initial">F</div><div><h3 id="welcome">Welcome to FORTYHN</h3><p class="muted">Nama ini hanya disimpan secara lokal di browser.</p><input class="field" id="name" maxlength="24" placeholder="Nama panggilan"><button class="btn primary" onclick="saveName()">Simpan profil</button></div></div></section>
+<section class="page" id="page-profile"><div class="heading"><div class="eyebrow">PERSONAL SPACE</div><h1>Your profile.</h1><p>Atur nama tampilan di perangkat ini.</p></div><div class="profile"><div class="pic" id="initial">F</div><div><h3 id="welcome">Welcome to FORTYHN</h3><p class="muted">Nama ini hanya disimpan secara lokal di browser.</p><input class="field" id="name" maxlength="24" placeholder="Nama panggilan"><button class="btn primary" onclick="saveName()">Simpan profil</button></div></div>
+<div class="panel" style="padding:20px;border-radius:22px;margin-top:15px">
+  <div class="eyebrow">FORTYHN ACCOUNT</div><h3 style="margin:8px 0">Login & multiplayer identity</h3>
+  <p class="muted" id="authStatus">Login untuk memakai username dan fitur akun FORTYHN.</p>
+  <div id="authForms">
+    <input class="field" id="authUsername" maxlength="20" placeholder="Username (untuk daftar akun)" style="margin:6px 0">
+    <input class="field" id="authEmail" type="email" placeholder="Email" style="margin:6px 0">
+    <input class="field" id="authPassword" type="password" placeholder="Password" style="margin:6px 0">
+    <div class="row" style="margin-top:8px"><button class="btn primary" onclick="signUpEmail()">Daftar</button><button class="btn" onclick="signInEmail()">Login</button><button class="btn" onclick="signInGoogle()">Login Google</button></div>
+  </div>
+  <div id="accountTools" hidden>
+    <input class="field" id="usernameSearch" maxlength="20" placeholder="Cari username teman (tanpa @)" style="margin:8px 0">
+    <div class="row"><button class="btn primary" onclick="findUsername()">Cari username</button><button class="btn" onclick="signOutFortyhn()">Logout</button></div>
+    <p class="muted" id="usernameResult"></p>
+  </div>
+</div></section>
 <footer class="footer">FORTYHN © 2026 · Made for your digital moments.</footer></main></div><nav class="mobilebar" id="mobileNav"></nav></div>
 <div class="toast" id="toast"></div><div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><h3 id="modalname">Product</h3><p id="modaldesc"></p><input class="field" id="note" placeholder="Nomor tujuan / catatan (opsional)"><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" onclick="orderProduct()">Lanjut</button></div></div></div>
 <script>
@@ -55,5 +73,91 @@ function playOnline(i){if(!online||!room)return toast('Masuk room dulu.');if(boa
 async function resetOnline(){if(!online||!channel)return toast('Masuk room dulu.');board=Array(9).fill('');turn='X';drawBoard();await channel.send({type:'broadcast',event:'reset',payload:{}});sendState()}
 async function leaveRoom(){if(channel){await sb.removeChannel(channel);channel=null}room='';myMark='';host=false;online=false;board=Array(9).fill('');turn='X';roomCode.textContent='Belum masuk';roomStatus.textContent='Keluar dari room.';drawBoard()}
 function copyRoom(){if(!room)return toast('Belum ada kode room.');navigator.clipboard?.writeText(room).then(()=>toast('Kode room disalin.')).catch(()=>toast('Kode room: '+room))}
+
+/* FORTYHN Firebase Authentication + username directory */
+const firebaseConfig = {
+  apiKey: "AIzaSyC5o_dpyFQRxrGDlprN6Zf-bDOoCeJkrtc",
+  authDomain: "multiplayer-web-c099f.firebaseapp.com",
+  projectId: "multiplayer-web-c099f",
+  storageBucket: "multiplayer-web-c099f.firebasestorage.app",
+  messagingSenderId: "1094000183167",
+  appId: "1:1094000183167:web:d941f44dcd29ecef75fc4a",
+  measurementId: "G-MMLQLPHR06"
+};
+let fbAuth=null, fbDb=null, currentUser=null;
+try {
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  fbAuth=firebase.auth(); fbDb=firebase.firestore();
+  fbAuth.onAuthStateChanged(async user=>{
+    currentUser=user||null;
+    const forms=document.getElementById('authForms'), tools=document.getElementById('accountTools');
+    const status=document.getElementById('authStatus');
+    if(user){
+      forms.hidden=true; tools.hidden=false;
+      const snap=await fbDb.collection('users').doc(user.uid).get();
+      const profile=snap.exists?snap.data():{};
+      status.textContent='Login sebagai '+(profile.username?'@'+profile.username:user.email||user.displayName||'akun Google');
+      if(profile.username){setName(profile.username);}
+      else status.textContent += ' · Atur username di bawah.';
+    } else {
+      forms.hidden=false; tools.hidden=true; status.textContent='Belum login. Daftar atau login untuk memakai akun FORTYHN.';
+    }
+  });
+} catch(e) { console.error(e); }
+function cleanUsername(value){return (value||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20)}
+async function claimUsername(uid, raw, email=''){
+  const username=cleanUsername(raw);
+  if(username.length<3) throw new Error('Username minimal 3 karakter (huruf, angka, underscore).');
+  const unameRef=fbDb.collection('usernames').doc(username);
+  const userRef=fbDb.collection('users').doc(uid);
+  await fbDb.runTransaction(async tx=>{
+    const existing=await tx.get(unameRef);
+    if(existing.exists && existing.data().uid!==uid) throw new Error('Username sudah dipakai. Coba nama lain.');
+    tx.set(unameRef,{uid:uid});
+    tx.set(userRef,{username:username,email:email||'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  });
+  setName(username); toast('Username @'+username+' berhasil disimpan.');
+}
+async function signUpEmail(){
+  try{
+    const username=cleanUsername(document.getElementById('authUsername').value);
+    const email=document.getElementById('authEmail').value.trim();
+    const password=document.getElementById('authPassword').value;
+    if(username.length<3) return toast('Username minimal 3 karakter.');
+    if(!email||password.length<6) return toast('Isi email dan password minimal 6 karakter.');
+    const cred=await fbAuth.createUserWithEmailAndPassword(email,password);
+    await claimUsername(cred.user.uid,username,email);
+  }catch(e){toast(e.message||'Pendaftaran gagal.');}
+}
+async function signInEmail(){
+  try{
+    const email=document.getElementById('authEmail').value.trim();
+    const password=document.getElementById('authPassword').value;
+    await fbAuth.signInWithEmailAndPassword(email,password);
+    toast('Login berhasil.');
+  }catch(e){toast(e.message||'Login gagal.');}
+}
+async function signInGoogle(){
+  try{
+    const provider=new firebase.auth.GoogleAuthProvider();
+    await fbAuth.signInWithRedirect(provider);
+  }catch(e){toast(e.message||'Login Google gagal.');}
+}
+async function signOutFortyhn(){try{await fbAuth.signOut();toast('Berhasil logout.')}catch(e){toast('Logout gagal.');}}
+async function findUsername(){
+  try{
+    if(!currentUser)return toast('Login dulu.');
+    const username=cleanUsername(document.getElementById('usernameSearch').value);
+    if(username.length<3)return toast('Masukkan username minimal 3 karakter.');
+    const snap=await fbDb.collection('usernames').doc(username).get();
+    const result=document.getElementById('usernameResult');
+    if(!snap.exists){result.textContent='Username @'+username+' tidak ditemukan.';return;}
+    const uid=snap.data().uid;
+    const userSnap=await fbDb.collection('users').doc(uid).get();
+    const data=userSnap.exists?userSnap.data():{};
+    result.textContent='Ditemukan: @'+(data.username||username);
+  }catch(e){document.getElementById('usernameResult').textContent=e.message||'Pencarian gagal.';}
+}
+
 renderProducts();drawBoard();if(location.hash&&menu.some(x=>x[0]===location.hash.slice(1)))showPage(location.hash.slice(1));
 </script></body></html>
