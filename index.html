@@ -130,8 +130,9 @@ async function searchArchiveMusic(){
   const tracks=(await Promise.all(docs.map(async doc=>{
    try{
     const mr=await archiveFetch('https://archive.org/metadata/'+encodeURIComponent(doc.identifier),15000);if(!mr.ok)return null;
-    const meta=await mr.json(),m=meta.metadata||{},license=String(m.licenseurl||m.license||m.rights||'');
-    if(!/creativecommons\.org\/(licenses\/(by|by-sa)\/|publicdomain\/zero|publicdomain\/mark)/i.test(license))return null;
+    const meta=await mr.json(),m=meta.metadata||{},license=String([m.licenseurl,m.license,m.rights].flat().filter(Boolean).join(' '));
+    const licenseOk=license.toLowerCase().includes('creativecommons.org/licenses/')||/\b(CC0|CC BY|Creative Commons|Public Domain)\b/i.test(license);
+    if(!licenseOk)return null;
     const files=(meta.files||[]).filter(f=>/\.(mp3|ogg|oga)$/i.test(f.name||'')&&Number(f.size||0)>5000&&!f.source);
     if(!files.length)return null;files.sort((x,y)=>Number(y.size||0)-Number(x.size||0));
     return {id:doc.identifier,title:m.title||doc.title||'Untitled',artist:m.creator||doc.creator||'Independent artist',license,file:files[0].name};
@@ -143,7 +144,7 @@ async function searchArchiveMusic(){
    const info=document.createElement('div');info.style.flex='1';
    const title=document.createElement('strong');title.textContent=track.title;
    const artist=document.createElement('div');artist.className='muted';artist.textContent=track.artist;
-   const badge=document.createElement('small');badge.className='muted';badge.textContent='Creative Commons / Public Domain';
+   const badge=document.createElement('small');badge.className='muted';badge.textContent='Lisensi Creative Commons / Public Domain terdeteksi';
    info.append(title,artist,badge);
    const play=document.createElement('button');play.className='btn primary';play.textContent='▶ Play';play.onclick=()=>playArchiveTrack(track);
    row.append(info,play);box.append(row);
