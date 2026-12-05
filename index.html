@@ -242,22 +242,24 @@ async function acceptFriendRequest(id,fromUid){
 function watchSocialData(){
   stopFriendListeners();
   if(!currentUser)return;
-  const incoming=fbDb.collection('friendRequests').where('toUid','==',currentUser.uid).where('status','==','pending');
+  const incoming=fbDb.collection('friendRequests').where('toUid','==',currentUser.uid);
   friendUnsubs.push(incoming.onSnapshot(async snap=>{
     const box=document.getElementById('incomingRequests');box.innerHTML='';
-    if(snap.empty){box.textContent='Tidak ada permintaan baru.';return;}
-    for(const doc of snap.docs){
+    const pending=snap.docs.filter(doc=>doc.data().status==='pending');
+    if(!pending.length){box.textContent='Tidak ada permintaan baru.';return;}
+    for(const doc of pending){
       const d=doc.data(),row=document.createElement('div');row.className='row';row.style.margin='7px 0';
       const label=document.createElement('span');label.textContent='@'+(d.fromUsername||'pengguna');label.style.flex='1';
       const btn=document.createElement('button');btn.className='small';btn.textContent='Terima';btn.onclick=()=>acceptFriendRequest(doc.id,d.fromUid);
       row.append(label,btn);box.append(row);
     }
   },e=>{document.getElementById('incomingRequests').textContent='Gagal memuat permintaan.';}));
-  const invites=fbDb.collection('gameInvites').where('toUid','==',currentUser.uid).where('status','==','pending');
+  const invites=fbDb.collection('gameInvites').where('toUid','==',currentUser.uid);
   friendUnsubs.push(invites.onSnapshot(snap=>{
     const box=document.getElementById('gameInvitesList');box.innerHTML='';
-    if(snap.empty){box.textContent='Tidak ada undangan bermain.';return;}
-    snap.docs.forEach(doc=>{
+    const pending=snap.docs.filter(doc=>doc.data().status==='pending');
+    if(!pending.length){box.textContent='Tidak ada undangan bermain.';return;}
+    pending.forEach(doc=>{
       const d=doc.data(),row=document.createElement('div');row.className='row';row.style.margin='7px 0';
       const label=document.createElement('span');label.textContent='Undangan room '+d.roomCode;label.style.flex='1';
       const btn=document.createElement('button');btn.className='small';btn.textContent='Gabung';
