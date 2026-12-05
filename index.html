@@ -24,10 +24,10 @@
 <button class="game-pick" onclick="showPage('tictactoe')"><span class="game-pick-icon">⭕</span><span><strong>Tic Tac Toe</strong><small>Multiplayer online dengan room</small></span><span class="game-pick-arrow">↗</span></button>
 <button class="game-pick" onclick="showPage('chess')"><span class="game-pick-icon">♟️</span><span><strong>Chess</strong><small>Main catur dua pemain</small></span><span class="game-pick-arrow">↗</span></button>
 </div></section>
-<section class="page" id="page-dice"><div class="heading"><div class="eyebrow">QUICK PLAY</div><h1>Dice roll.</h1><p>Lempar dadu virtual. Tanpa skor dan tanpa leaderboard.</p></div><div class="gamecard dice-screen"><div class="die" id="die">⚄</div><div class="row" style="justify-content:center"><button class="btn primary" onclick="rollDice()">Lempar dadu</button></div></div></section>
+<section class="page" id="page-dice"><div class="heading"><div class="eyebrow">FORTYHN ARCADE</div><h1>Dice battle.</h1><p>Pilih lawan AI, pemain lokal, atau multiplayer online.</p></div><div class="gamecard dice-screen"><div class="row" style="justify-content:center"><button class="pill active" onclick="setDiceMode('ai',this)">VS AI</button><button class="pill" onclick="setDiceMode('local',this)">2 Pemain</button><button class="pill" onclick="setDiceMode('online',this)">Online</button></div><div id="diceOnlineTools" hidden><div class="roomtools"><button class="btn primary" onclick="createArcadeRoom('dice')">Buat room</button><input class="field" id="diceRoomInput" placeholder="Kode room" maxlength="6"><button class="btn" onclick="joinArcadeRoom('dice')">Gabung</button><button class="btn" onclick="leaveArcadeRoom()">Keluar</button></div><div class="status" id="diceRoomStatus">Login untuk bermain online.</div></div><div class="row" style="justify-content:center;gap:35px"><div style="text-align:center"><small class="muted" id="diceLabel1">Kamu</small><div class="die" id="die">⚄</div><strong id="diceScore1">0</strong></div><div style="text-align:center"><small class="muted" id="diceLabel2">AI</small><div class="die" id="die2">🎲</div><strong id="diceScore2">0</strong></div></div><div class="status" id="diceStatus">Giliran kamu. Lempar dadu untuk mulai.</div><div class="row" style="justify-content:center"><button class="btn primary" onclick="rollDice()">Lempar dadu</button><button class="btn" onclick="resetDice()">Reset</button></div></div></section>
 <section class="page" id="page-tictactoe"><div class="heading"><div class="eyebrow">TWO PLAYER GAME</div><h1>Tic Tac Toe.</h1><p>Main berdua secara online. Buat room lalu bagikan kode ke teman.</p></div><div class="gamecard"><div class="roomtools"><button class="btn primary" onclick="createRoom()">Buat room</button><input class="field" id="roomInput" placeholder="Kode room teman" maxlength="6" style="text-transform:uppercase"><button class="btn" onclick="joinRoom()">Gabung room</button><button class="btn" onclick="leaveRoom()">Keluar room</button></div><div class="divider"></div><div class="row"><span class="muted">Room:</span><strong id="roomCode">Belum masuk</strong><button class="small right" onclick="copyRoom()">Salin kode</button></div><div class="status" id="roomStatus">Login akun FORTYHN untuk mengaktifkan multiplayer.</div><div class="board" id="ttt"></div><div class="status" id="tttstatus">Buat atau gabung room untuk mulai</div><div class="row" style="justify-content:center"><button class="btn" onclick="resetOnline()">Mulai ulang</button></div></div>
 <div class="panel" style="padding:17px;border-radius:18px;margin-top:13px"><strong style="font-size:12px">Teman & undangan bermain</strong><p class="muted">Cari username teman lalu kirim permintaan pertemanan.</p><div class="row"><input class="field" id="friendSearch" placeholder="Cari username teman" maxlength="20"><button class="btn primary" onclick="sendFriendRequest()">Tambah</button></div><div class="divider"></div><strong style="font-size:11px">Permintaan masuk</strong><div id="incomingRequests" class="muted" style="margin-top:8px">Login untuk melihat permintaan.</div><div class="divider"></div><strong style="font-size:11px">Undangan bermain masuk</strong><div id="gameInvitesList" class="muted" style="margin-top:8px">Belum ada undangan.</div><div class="divider"></div><strong style="font-size:11px">Teman kamu</strong><div id="friendsList" class="muted" style="margin-top:8px">Belum ada data.</div></div></section>
-<section class="page" id="page-chess"><div class="heading"><div class="eyebrow">CLASSIC BOARD</div><h1>Chess.</h1><p>Catur dua pemain di perangkat yang sama. Pilih bidak, lalu pilih kotak tujuan.</p></div><div class="gamecard chess-card"><div class="chess-status" id="chessStatus">Putih jalan.</div><div class="chess-board" id="chessBoard" aria-label="Papan catur"></div><div class="row chess-controls"><button class="btn" onclick="undoChess()">Undo</button><button class="btn" onclick="restartChess()">Mulai ulang</button></div><div class="muted" id="chessMessage">Pilih salah satu bidak untuk melihat langkah yang sah.</div></div></section>
+<section class="page" id="page-chess"><div class="heading"><div class="eyebrow">CLASSIC BOARD</div><h1>Chess.</h1><p>Main melawan AI, dua pemain satu perangkat, atau online.</p></div><div class="gamecard chess-card"><div class="row" style="justify-content:center;margin-bottom:12px"><button class="pill active" onclick="setChessMode('ai',this)">VS AI</button><button class="pill" onclick="setChessMode('local',this)">2 Pemain</button><button class="pill" onclick="setChessMode('online',this)">Online</button></div><div id="chessOnlineTools" hidden><div class="roomtools"><button class="btn primary" onclick="createArcadeRoom('chess')">Buat room</button><input class="field" id="chessRoomInput" placeholder="Kode room" maxlength="6"><button class="btn" onclick="joinArcadeRoom('chess')">Gabung</button><button class="btn" onclick="leaveArcadeRoom()">Keluar</button></div><div class="status" id="chessRoomStatus">Login untuk bermain online.</div></div><div class="chess-status" id="chessStatus">Putih jalan.</div><div class="chess-board" id="chessBoard" aria-label="Papan catur"></div><div class="row chess-controls"><button class="btn" onclick="undoChess()">Undo</button><button class="btn" onclick="restartChess()">Mulai ulang</button></div><div class="muted" id="chessMessage">Pilih salah satu bidak untuk melihat langkah yang sah.</div></div></section>
 <section class="page" id="page-music"><div class="heading"><div class="eyebrow">FORTYHN SOUND</div><h1>Ambient room.</h1><p>Musik instrumental original dibuat langsung oleh browser. Tidak memakai YouTube API.</p></div><div class="musicbox"><div style="font-size:46px;text-align:center;margin:18px">♫</div><h3 style="text-align:center">Midnight in FORTYHN</h3><p class="muted" style="text-align:center">Ambient elektronik santai · dibuat secara procedural</p><div class="row" style="justify-content:center;margin:18px 0"><button class="btn primary" id="musicPlay" onclick="toggleAmbient()">▶ Putar musik</button><button class="btn" onclick="changeAmbient()">Ganti suasana</button></div><label class="muted" for="musicVolume">Volume</label><input id="musicVolume" type="range" min="0" max="0.35" step="0.01" value="0.12" style="width:100%" oninput="setAmbientVolume(this.value)"><div class="muted" id="musicHint" style="text-align:center;margin-top:12px">Tekan Putar musik. Audio mulai setelah disentuh karena aturan browser.</div></div></section>
 <section class="page" id="page-profile"><div class="heading"><div class="eyebrow">PERSONAL SPACE</div><h1>Your profile.</h1><p>Atur username dan akun FORTYHN kamu.</p></div><div class="profile"><div class="pic" id="initial">F</div><div><h3 id="welcome">Welcome to FORTYHN</h3><p class="muted">Username akun tersimpan di Firebase; nama tampilan lokal tetap bisa diubah.</p><input class="field" id="name" maxlength="24" placeholder="Nama panggilan"><button class="btn primary" onclick="saveName()">Simpan profil</button></div></div>
 <div class="panel" style="padding:20px;border-radius:22px;margin-top:15px">
@@ -77,7 +77,14 @@ function filterProducts(type,el){document.querySelectorAll('.pill').forEach(x=>x
 function openProduct(i){chosen=products[i];modalname.textContent=chosen.name;modaldesc.textContent=chosen.desc+' Harga dan ketersediaan dikonfirmasi admin.';note.value='';modal.classList.add('show')}function closeModal(){modal.classList.remove('show')}
 function orderProduct(){if(!chosen)return;const msg='Halo FORTYHN, saya ingin bertanya tentang '+chosen.name+'. '+note.value;if(!ADMIN_WA){closeModal();toast('Nomor admin belum diatur.');return}window.open('https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(msg),'_blank');closeModal()}
 let timer;function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),2600)}
-function rollDice(){const f=['⚀','⚁','⚂','⚃','⚄','⚅'];const el=document.getElementById('die');if(el)el.textContent=f[Math.floor(Math.random()*6)]}
+
+let diceMode='ai',diceScores=[0,0],diceBusy=false;
+const diceFaces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+function setDiceMode(mode,button){diceMode=mode;document.querySelectorAll('#page-dice .pill').forEach(x=>x.classList.remove('active'));button.classList.add('active');document.getElementById('diceOnlineTools').hidden=mode!=='online';if(mode!=='online'&&arcadeKind==='dice')leaveArcadeRoom();resetDice();}
+function paintDice(){document.getElementById('diceScore1').textContent=diceScores[0];document.getElementById('diceScore2').textContent=diceScores[1];}
+function resetDice(){if(diceMode==='online'&&arcadeRoomRef){resetArcadeDice();return;}diceScores=[0,0];diceBusy=false;document.getElementById('die').textContent='⚄';document.getElementById('die2').textContent='🎲';paintDice();document.getElementById('diceStatus').textContent='Giliran '+(diceMode==='local'?'Pemain 1':'kamu')+'.';}
+function rollDice(){if(diceBusy)return;if(diceMode==='online'){rollArcadeDice();return;}const first=Math.floor(Math.random()*6)+1;document.getElementById('die').textContent=diceFaces[first-1];diceScores[0]+=first;paintDice();if(diceMode==='ai'){diceBusy=true;document.getElementById('diceStatus').textContent='AI sedang melempar...';setTimeout(()=>{const second=Math.floor(Math.random()*6)+1;document.getElementById('die2').textContent=diceFaces[second-1];diceScores[1]+=second;paintDice();document.getElementById('diceStatus').textContent=diceScores[0]===diceScores[1]?'Skor sementara seri!':diceScores[0]>diceScores[1]?'Kamu unggul!':'AI unggul!';diceBusy=false;},550);}else{document.getElementById('diceStatus').textContent='Skor Pemain 1 bertambah. Giliran Pemain 2 berikutnya.';diceMode='local2';}}
+
 function setName(n){welcome.textContent='Welcome, '+n;initial.textContent=n[0].toUpperCase();topAvatar.textContent=n[0].toUpperCase()}
 function saveName(){const n=name.value.trim();if(!n)return toast('Masukkan nama dulu.');localStorage.setItem('fortyhn_name',n);setName(n);toast('Profil tersimpan.')}
 try{const n=localStorage.getItem('fortyhn_name');if(n){name.value=n;setName(n)}}catch(e){}
@@ -91,15 +98,20 @@ function changeAmbient(){ambientPreset=(ambientPreset+1)%ambientPresets.length;c
 function setAmbientVolume(v){if(ambientMaster)ambientMaster.gain.value=Number(v);}
 
 
-let room='',myMark='',board=Array(9).fill(''),turn='X',roomUnsub=null,roomRef=null,gameBusy=false;
+let room='',myMark='',board=Array(9).fill(''),turn='X',roomUnsub=null,roomRef=null,gameBusy=false,tttMode='online',tttAiBusy=false;
+function setTttOnline(){tttMode='online';document.getElementById('tttAiBtn').classList.remove('active');document.getElementById('tttOnlineBtn').classList.add('active');drawBoard();}
+function startTicTacToeAI(){leaveRoom();tttMode='ai';document.getElementById('tttOnlineBtn').classList.remove('active');document.getElementById('tttAiBtn').classList.add('active');board=Array(9).fill('');turn='X';drawBoard();document.getElementById('tttstatus').textContent='Kamu X · AI O. Giliran kamu.';showRoomStatus('Mode VS AI aktif.');}
+function aiTttMove(){const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(!empty.length)return;const pick=mark=>{for(const line of winLines){const values=line.map(i=>board[i]);if(values.filter(v=>v===mark).length===2&&values.includes(''))return line[values.indexOf('')];}return null;};let move=pick('O');if(move===null)move=pick('X');if(move===null&&board[4]==='')move=4;if(move===null){const corners=[0,2,6,8].filter(i=>board[i]==='');if(corners.length)move=corners[Math.floor(Math.random()*corners.length)];}if(move===null)move=empty[Math.floor(Math.random()*empty.length)];board[move]='O';drawBoard();}
 const winLines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function drawBoard(){
   const el=document.getElementById('ttt');if(!el)return;
-  el.innerHTML=board.map((v,i)=>'<button '+(!room||!myMark||v||turn!==myMark?'disabled':'')+' onclick="playOnline('+i+')">'+(v||'')+'</button>').join('');
+  el.innerHTML=board.map((v,i)=>'<button '+(v||(tttMode==='ai'&&tttAiBusy)||(tttMode==='online'&&(!room||!myMark||turn!==myMark))?'disabled':'')+' onclick="'+(tttMode==='ai'?'playTttAI('+i+')':'playOnline('+i+')')+'">'+(v||'')+'</button>').join('');
+  if(tttMode==='ai'){const won=winLines.find(l=>l.every(i=>board[i]==='X'))?'Kamu menang!':winLines.find(l=>l.every(i=>board[i]==='O'))?'AI menang!':board.every(Boolean)?'Seri!':tttAiBusy?'AI sedang berpikir...':'Giliran kamu (X).';document.getElementById('tttstatus').textContent=won;return;}
   const status=document.getElementById('tttstatus');
   if(!room){status.textContent='Buat atau gabung room untuk mulai';return;}
   status.textContent=turn?(turn===myMark?'Giliran kamu ('+myMark+')':'Menunggu lawan ('+turn+')'):'Permainan selesai atau seri.';
 }
+function playTttAI(i){if(tttMode!=='ai'||board[i]||tttAiBusy||winLines.some(l=>l.every(k=>board[k]==='X'||board[k]==='O')))return;board[i]='X';drawBoard();if(winLines.some(l=>l.every(k=>board[k]==='X'))||board.every(Boolean))return;tttAiBusy=true;drawBoard();setTimeout(()=>{aiTttMove();tttAiBusy=false;drawBoard();},450);}
 function showRoomStatus(s){const el=document.getElementById('roomStatus');if(el)el.textContent=s;}
 function randomCode(){return Math.random().toString(36).slice(2,8).toUpperCase();}
 async function createRoom(){
@@ -261,7 +273,10 @@ function watchSocialData(){
     }
   },e=>{document.getElementById('friendsList').textContent='Gagal memuat teman.';}));
 }
-let chessGame=null,chessSelected=null;
+let chessGame=null,chessSelected=null,chessMode='ai',chessAiThinking=false;
+function setChessMode(mode,button){chessMode=mode;document.querySelectorAll('#page-chess .pill').forEach(x=>x.classList.remove('active'));button.classList.add('active');document.getElementById('chessOnlineTools').hidden=mode!=='online';if(mode!=='online'&&arcadeKind==='chess')leaveArcadeRoom();restartChess();}
+function chessAiMove(){if(!chessGame||chessGame.isGameOver()||chessGame.turn()!=='b')return;chessAiThinking=true;document.getElementById('chessMessage').textContent='AI sedang berpikir...';setTimeout(()=>{if(!chessGame||chessGame.isGameOver()){chessAiThinking=false;return;}const moves=chessGame.moves({verbose:true});if(moves.length){const scored=moves.map(m=>({m,score:m.captured?({q:9,r:5,b:3,n:3,p:1})[m.captured]||0:0})).sort((a,b)=>b.score-a.score);const pool=scored.slice(0,Math.max(1,Math.ceil(scored.length/3)));chessGame.move(pool[Math.floor(Math.random()*pool.length)].m);}chessAiThinking=false;renderChess();},500);}
+
 const chessGlyphs={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'}};
 function chessInit(){
  if(typeof Chess==='undefined'){document.getElementById('chessMessage').textContent='Mesin catur gagal dimuat. Periksa koneksi internet lalu muat ulang.';return;}
@@ -283,21 +298,41 @@ function renderChess(){
  document.getElementById('chessMessage').textContent=chessGame.isGameOver()?'Permainan selesai. Tekan Mulai ulang untuk bermain lagi.':chessSelected?'Pilih kotak tujuan yang ditandai.':'Pilih bidak '+side.toLowerCase()+'.';
 }
 function clickChessSquare(square){
- if(!chessGame||chessGame.isGameOver())return;
+ if(!chessGame||chessGame.isGameOver()||chessAiThinking||(chessMode==='ai'&&chessGame.turn()==='b')||(chessMode==='online'&&(!arcadeRoomRef||chessGame.turn()!==(arcadeMark==='X'?'w':'b'))))return;
  const piece=chessGame.get(square);
  if(chessSelected){
   const move=chessGame.moves({square:chessSelected,verbose:true}).find(m=>m.to===square);
   if(move){
    let promotion='q';
    if(move.flags.includes('p')){const choice=prompt('Promosi: q (ratu), r (benteng), b (gajah), n (kuda).','q');if(choice===null){chessSelected=null;renderChess();return;}promotion=['q','r','b','n'].includes(choice.toLowerCase())?choice.toLowerCase():'q';}
-   chessGame.move({from:chessSelected,to:square,promotion});chessSelected=null;renderChess();return;
+   chessGame.move({from:chessSelected,to:square,promotion});chessSelected=null;if(chessMode==='online')syncChessMove();else{renderChess();if(chessMode==='ai')chessAiMove();}return;
   }
  }
  if(piece&&piece.color===chessGame.turn()){chessSelected=square;renderChess();return;}
  chessSelected=null;renderChess();
 }
 function undoChess(){if(chessGame){chessGame.undo();chessSelected=null;renderChess();}}
-function restartChess(){if(chessGame){chessGame.reset();chessSelected=null;renderChess();}}
+function restartChess(){if(chessGame){chessAiThinking=false;chessGame.reset();chessSelected=null;renderChess();if(chessMode==='online'&&arcadeRoomRef)syncChessReset();}}
+
+
+let arcadeRoomRef=null,arcadeUnsub=null,arcadeKind='',arcadeMark='';
+async function createArcadeRoom(kind){
+ if(!currentUser||!fbDb)return toast('Login akun FORTYHN dulu.');
+ try{await leaveArcadeRoom();const code=randomCode(),ref=fbDb.collection('arcadeRooms').doc(code);const data={kind,hostUid:currentUser.uid,guestUid:null,status:'waiting',createdAt:firebase.firestore.FieldValue.serverTimestamp()};if(kind==='dice')Object.assign(data,{scores:[0,0],lastRoll:[0,0]});else Object.assign(data,{fen:'start',turn:'w'});await ref.set(data);arcadeRoomRef=ref;arcadeKind=kind;arcadeMark='X';document.getElementById(kind+'RoomStatus').textContent='Room '+code+' dibuat. Bagikan kode ini ke teman.';document.getElementById(kind+'RoomInput').value=code;subscribeArcadeRoom(code);}
+ catch(e){toast(e.message||'Gagal membuat room.');}
+}
+async function joinArcadeRoom(kind){
+ if(!currentUser||!fbDb)return toast('Login akun FORTYHN dulu.');
+ const code=document.getElementById(kind+'RoomInput').value.trim().toUpperCase();if(code.length!==6)return toast('Kode room harus 6 karakter.');
+ try{await leaveArcadeRoom();const ref=fbDb.collection('arcadeRooms').doc(code);await fbDb.runTransaction(async tx=>{const snap=await tx.get(ref);if(!snap.exists||snap.data().kind!==kind)throw new Error('Room tidak ditemukan.');const d=snap.data();if(d.hostUid===currentUser.uid)throw new Error('Kamu host room ini.');if(d.guestUid&&d.guestUid!==currentUser.uid)throw new Error('Room sudah penuh.');tx.update(ref,{guestUid:currentUser.uid,status:'playing'});});arcadeRoomRef=ref;arcadeKind=kind;arcadeMark='O';subscribeArcadeRoom(code);}
+ catch(e){toast(e.message||'Gagal gabung room.');}
+}
+function subscribeArcadeRoom(code){if(arcadeUnsub)arcadeUnsub();arcadeUnsub=arcadeRoomRef.onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();const el=document.getElementById(arcadeKind+'RoomStatus');if(el)el.textContent=d.status==='waiting'?'Menunggu pemain kedua · '+code:'Terhubung · Room '+code;if(arcadeKind==='dice'){diceScores=d.scores||[0,0];document.getElementById('die').textContent=d.lastRoll?.[0]?diceFaces[d.lastRoll[0]-1]:'🎲';document.getElementById('die2').textContent=d.lastRoll?.[1]?diceFaces[d.lastRoll[1]-1]:'🎲';paintDice();document.getElementById('diceStatus').textContent=d.turn=== (arcadeMark==='X'?0:1)?'Giliran kamu.':'Menunggu lawan...';}else if(arcadeKind==='chess'&&chessGame){try{if(d.fen&&d.fen!=='start'&&chessGame.fen()!==d.fen)chessGame.load(d.fen);else if(d.fen==='start'&&chessGame.fen()!==new Chess().fen())chessGame.reset();renderChess();}catch(e){console.warn(e);}}},e=>{if(el)el.textContent='Koneksi terputus.';});}
+async function leaveArcadeRoom(){if(arcadeUnsub){arcadeUnsub();arcadeUnsub=null;}arcadeRoomRef=null;arcadeKind='';arcadeMark='';}
+async function rollArcadeDice(){if(!arcadeRoomRef||arcadeKind!=='dice')return toast('Buat atau gabung room dulu.');try{await fbDb.runTransaction(async tx=>{const snap=await tx.get(arcadeRoomRef);if(!snap.exists)throw new Error('Room hilang.');const d=snap.data(),index=arcadeMark==='X'?0:1;if(d.status!=='playing')throw new Error('Tunggu pemain kedua.');const scores=(d.scores||[0,0]).slice(),roll=Math.floor(Math.random()*6)+1,last=(d.lastRoll||[0,0]).slice();scores[index]+=roll;last[index]=roll;tx.update(arcadeRoomRef,{scores,lastRoll:last,turn:index===0?1:0});});}catch(e){toast(e.message||'Dadu gagal dilempar.');}}
+async function resetArcadeDice(){if(!arcadeRoomRef||arcadeKind!=='dice')return;try{await arcadeRoomRef.update({scores:[0,0],lastRoll:[0,0],turn:0});}catch(e){toast('Reset gagal.');}}
+async function syncChessMove(){if(!arcadeRoomRef||arcadeKind!=='chess')return;try{await arcadeRoomRef.update({fen:chessGame.fen(),turn:chessGame.turn()});}catch(e){toast('Langkah belum tersinkron.');}}
+async function syncChessReset(){try{await arcadeRoomRef.update({fen:'start',turn:'w'});}catch(e){toast('Reset online gagal.');}}
 
 /* FORTYHN Firebase Authentication + username directory */
 const firebaseConfig = {
