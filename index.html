@@ -100,7 +100,7 @@ function setAmbientVolume(v){if(ambientMaster)ambientMaster.gain.value=Number(v)
 
 let room='',myMark='',board=Array(9).fill(''),turn='X',roomUnsub=null,roomRef=null,gameBusy=false,tttMode='online',tttAiBusy=false;
 function setTttOnline(){tttMode='online';document.getElementById('tttAiBtn').classList.remove('active');document.getElementById('tttOnlineBtn').classList.add('active');drawBoard();}
-function startTicTacToeAI(){leaveRoom();tttMode='ai';document.getElementById('tttOnlineBtn').classList.remove('active');document.getElementById('tttAiBtn').classList.add('active');board=Array(9).fill('');turn='X';drawBoard();document.getElementById('tttstatus').textContent='Kamu X · AI O. Giliran kamu.';showRoomStatus('Mode VS AI aktif.');}
+function startTicTacToeAI(){leaveRoom();tttMode='ai';tttAiSessionId++;tttAiResultRecorded=false;document.getElementById('tttOnlineBtn').classList.remove('active');document.getElementById('tttAiBtn').classList.add('active');board=Array(9).fill('');turn='X';drawBoard();document.getElementById('tttstatus').textContent='Kamu X · AI O. Giliran kamu.';showRoomStatus('Mode VS AI aktif.');}
 function aiTttMove(){const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(!empty.length)return;const pick=mark=>{for(const line of winLines){const values=line.map(i=>board[i]);if(values.filter(v=>v===mark).length===2&&values.includes(''))return line[values.indexOf('')];}return null;};let move=pick('O');if(move===null)move=pick('X');if(move===null&&board[4]==='')move=4;if(move===null){const corners=[0,2,6,8].filter(i=>board[i]==='');if(corners.length)move=corners[Math.floor(Math.random()*corners.length)];}if(move===null)move=empty[Math.floor(Math.random()*empty.length)];board[move]='O';drawBoard();}
 const winLines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function drawBoard(){
@@ -111,7 +111,8 @@ function drawBoard(){
   if(!room){status.textContent='Buat atau gabung room untuk mulai';return;}
   status.textContent=turn?(turn===myMark?'Giliran kamu ('+myMark+')':'Menunggu lawan ('+turn+')'):'Permainan selesai atau seri.';
 }
-function playTttAI(i){if(tttMode!=='ai'||board[i]||tttAiBusy||winLines.some(l=>l.every(k=>board[k]==='X'||board[k]==='O')))return;board[i]='X';drawBoard();if(winLines.some(l=>l.every(k=>board[k]==='X'))||board.every(Boolean))return;tttAiBusy=true;drawBoard();setTimeout(()=>{aiTttMove();tttAiBusy=false;drawBoard();},450);}
+function evaluateTttAI(){if(tttAiResultRecorded)return;const p=winLines.some(l=>l.every(i=>board[i]==='X')),a=winLines.some(l=>l.every(i=>board[i]==='O')),d=!p&&!a&&board.every(Boolean);if(p||a||d){tttAiResultRecorded=true;recordArcadeResult('Tic Tac Toe',p?'win':a?'loss':'draw','ai-'+tttAiSessionId);}}
+function playTttAI(i){if(tttMode!=='ai'||board[i]||tttAiBusy||winLines.some(l=>l.every(k=>board[k]==='X'||board[k]==='O')))return;board[i]='X';drawBoard();if(winLines.some(l=>l.every(k=>board[k]==='X'))||board.every(Boolean)){evaluateTttAI();return;}tttAiBusy=true;drawBoard();setTimeout(()=>{aiTttMove();tttAiBusy=false;drawBoard();evaluateTttAI();},450);}
 function showRoomStatus(s){const el=document.getElementById('roomStatus');if(el)el.textContent=s;}
 function randomCode(){return Math.random().toString(36).slice(2,8).toUpperCase();}
 async function createRoom(){
@@ -154,7 +155,7 @@ function subscribeRoom(){
     const d=snap.data();board=Array.isArray(d.board)?d.board:Array(9).fill('');turn=d.turn||'';
     drawBoard();
     showRoomStatus(d.status==='waiting'?'Menunggu pemain kedua...':d.status==='finished'?'Game selesai.':'Terhubung · Room '+room);
-    if(d.winner)document.getElementById('tttstatus').textContent=d.winner==='draw'?'Seri!':(d.winner===myMark?'Kamu menang!':'Temanmu menang.');
+    if(d.winner){document.getElementById('tttstatus').textContent=d.winner==='draw'?'Seri!':(d.winner===myMark?'Kamu menang!':'Temanmu menang.');const stamp=d.updatedAt&&d.updatedAt.toMillis?d.updatedAt.toMillis():snap.id;recordArcadeResult('Tic Tac Toe',d.winner==='draw'?'draw':d.winner===myMark?'win':'loss','online-'+room+'-'+stamp);}
   },err=>{showRoomStatus('Koneksi room terputus: '+err.message);});
 }
 async function playOnline(index){
@@ -280,6 +281,7 @@ function chessAiMove(){if(!chessGame||chessGame.game_over()||chessGame.turn()!==
 
 const chessGlyphs={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'}};
 function chessInit(){
+ chessSessionId++;chessResultRecorded=false;
  if(typeof Chess==='undefined'){document.getElementById('chessMessage').textContent='Mesin catur gagal dimuat. Periksa koneksi internet lalu muat ulang.';return;}
  chessGame=new Chess();chessSelected=null;renderChess();
 }
@@ -297,6 +299,7 @@ function renderChess(){
  const side=chessGame.turn()==='w'?'Putih':'Hitam';
  document.getElementById('chessStatus').textContent=chessGame.in_checkmate()?'Skakmat — '+(side==='Putih'?'Hitam':'Putih')+' menang.':chessGame.in_draw()?'Permainan remis.':side+' jalan.'+(chessGame.in_check()?' Skak!':'');
  document.getElementById('chessMessage').textContent=chessGame.game_over()?'Permainan selesai. Tekan Mulai ulang untuk bermain lagi.':chessSelected?'Pilih kotak tujuan yang ditandai.':'Pilih bidak '+side.toLowerCase()+'.';
+ if(chessGame.game_over()&&!chessResultRecorded){chessResultRecorded=true;if(chessMode==='ai'){const result=chessGame.in_checkmate()?(chessGame.turn()==='b'?'win':'loss'):'draw';recordArcadeResult('Chess',result,'ai-'+chessSessionId);}else if(chessMode==='online'&&arcadeRoomRef){const winner=chessGame.in_checkmate()?(chessGame.turn()==='w'?'b':'w'):null;const me=arcadeMark==='X'?'w':'b';recordArcadeResult('Chess',winner?(winner===me?'win':'loss'):'draw','online-'+arcadeRoomRef.id+'-'+chessSessionId);}}
 }
 function clickChessSquare(square){
  if(!chessGame||chessGame.game_over()||chessAiThinking||(chessMode==='ai'&&chessGame.turn()==='b')||(chessMode==='online'&&(!arcadeRoomRef||chessGame.turn()!==(arcadeMark==='X'?'w':'b'))))return;
@@ -313,7 +316,7 @@ function clickChessSquare(square){
  chessSelected=null;renderChess();
 }
 function undoChess(){if(chessGame){chessGame.undo();chessSelected=null;renderChess();}}
-function restartChess(){if(chessGame){chessAiThinking=false;chessGame.reset();chessSelected=null;renderChess();if(chessMode==='online'&&arcadeRoomRef)syncChessReset();}}
+function restartChess(){if(chessGame){chessSessionId++;chessResultRecorded=false;chessAiThinking=false;chessGame.reset();chessSelected=null;renderChess();if(chessMode==='online'&&arcadeRoomRef)syncChessReset();}}
 
 
 let arcadeRoomRef=null,arcadeUnsub=null,arcadeKind='',arcadeMark='';
@@ -374,7 +377,7 @@ try {
   fbAuth=firebase.auth(); fbDb=firebase.firestore();
   fbAuth.onAuthStateChanged(async user=>{
     currentUser=user||null;
-    if(user) watchSocialData(); else stopFriendListeners();
+    if(user){watchSocialData();loadArcadeLeaderboard();} else stopFriendListeners();
     const forms=document.getElementById('authForms'), tools=document.getElementById('accountTools');
     const status=document.getElementById('authStatus');
     if(user){
