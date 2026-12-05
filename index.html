@@ -401,7 +401,7 @@ async function recordArcadeResult(game,result,session){
   loadArcadeLeaderboard();
  }catch(e){leaderboardSeen.delete(key);console.warn(e);toast('Skor gagal tersimpan. Periksa aturan Firestore.');}
 }
-async async function loadArcadeLeaderboard(){
+async function loadArcadeLeaderboard(){
  const box=document.getElementById('arcadeLeaderboard');if(!box||!fbDb)return;
  try{
   const snap=await fbDb.collection('arcadeLeaderboard').orderBy('points','desc').limit(10).get();box.innerHTML='';
