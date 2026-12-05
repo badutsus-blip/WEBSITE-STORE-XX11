@@ -124,7 +124,7 @@ function drawBoard(){
 }
 function showRoomStatus(s){const el=document.getElementById('roomStatus');if(el)el.textContent=s;}
 function randomCode(){return Math.random().toString(36).slice(2,8).toUpperCase();}
-async async function createRoom(){
+async function createRoom(){
   if(!currentUser||!fbDb)return toast('Login akun FORTYHN dulu.');
   try{
     await leaveRoom();let code='',ref=null;
