@@ -28,7 +28,7 @@
 <section class="page" id="page-tictactoe"><div class="heading"><div class="eyebrow">TWO PLAYER GAME</div><h1>Tic Tac Toe.</h1><p>Main berdua secara online. Buat room lalu bagikan kode ke teman.</p></div><div class="gamecard"><div class="roomtools"><button class="btn primary" onclick="createRoom()">Buat room</button><input class="field" id="roomInput" placeholder="Kode room teman" maxlength="6" style="text-transform:uppercase"><button class="btn" onclick="joinRoom()">Gabung room</button><button class="btn" onclick="leaveRoom()">Keluar room</button></div><div class="divider"></div><div class="row"><span class="muted">Room:</span><strong id="roomCode">Belum masuk</strong><button class="small right" onclick="copyRoom()">Salin kode</button></div><div class="status" id="roomStatus">Login akun FORTYHN untuk mengaktifkan multiplayer.</div><div class="board" id="ttt"></div><div class="status" id="tttstatus">Buat atau gabung room untuk mulai</div><div class="row" style="justify-content:center"><button class="btn" onclick="resetOnline()">Mulai ulang</button></div></div>
 <div class="panel" style="padding:17px;border-radius:18px;margin-top:13px"><strong style="font-size:12px">Teman & undangan bermain</strong><p class="muted">Cari username teman lalu kirim permintaan pertemanan.</p><div class="row"><input class="field" id="friendSearch" placeholder="Cari username teman" maxlength="20"><button class="btn primary" onclick="sendFriendRequest()">Tambah</button></div><div class="divider"></div><strong style="font-size:11px">Permintaan masuk</strong><div id="incomingRequests" class="muted" style="margin-top:8px">Login untuk melihat permintaan.</div><div class="divider"></div><strong style="font-size:11px">Undangan bermain masuk</strong><div id="gameInvitesList" class="muted" style="margin-top:8px">Belum ada undangan.</div><div class="divider"></div><strong style="font-size:11px">Teman kamu</strong><div id="friendsList" class="muted" style="margin-top:8px">Belum ada data.</div></div></section>
 <section class="page" id="page-chess"><div class="heading"><div class="eyebrow">CLASSIC BOARD</div><h1>Chess.</h1><p>Catur dua pemain di perangkat yang sama. Pilih bidak, lalu pilih kotak tujuan.</p></div><div class="gamecard chess-card"><div class="chess-status" id="chessStatus">Putih jalan.</div><div class="chess-board" id="chessBoard" aria-label="Papan catur"></div><div class="row chess-controls"><button class="btn" onclick="undoChess()">Undo</button><button class="btn" onclick="restartChess()">Mulai ulang</button></div><div class="muted" id="chessMessage">Pilih salah satu bidak untuk melihat langkah yang sah.</div></div></section>
-<section class="page" id="page-music"><div class="heading"><div class="eyebrow">LISTENING ROOM</div><h1>Your music, online.</h1><p>Cari judul atau nama penyanyi. Putar video musik melalui pemutar YouTube resmi.</p></div><div class="musicbox"><div class="musicinput"><input class="field" id="musicQuery" placeholder="Cari judul lagu / penyanyi..." onkeydown="if(event.key==='Enter')searchTracks()"><button class="btn primary" onclick="searchTracks()">Cari</button></div><div class="muted" id="musicHint">Pencarian langsung YouTube perlu API key yang dibatasi untuk domain website.</div><div id="musicResults" style="display:grid;gap:9px;margin:14px 0"></div><div class="embed" id="musicEmbed" style="display:grid;place-items:center;color:#88899d;font-size:11px">Pilih hasil untuk memutar video musik.</div></div></section>
+<section class="page" id="page-music"><div class="heading"><div class="eyebrow">FORTYHN SOUND</div><h1>Ambient room.</h1><p>Musik instrumental original dibuat langsung oleh browser. Tidak memakai YouTube API.</p></div><div class="musicbox"><div style="font-size:46px;text-align:center;margin:18px">♫</div><h3 style="text-align:center">Midnight in FORTYHN</h3><p class="muted" style="text-align:center">Ambient elektronik santai · dibuat secara procedural</p><div class="row" style="justify-content:center;margin:18px 0"><button class="btn primary" id="musicPlay" onclick="toggleAmbient()">▶ Putar musik</button><button class="btn" onclick="changeAmbient()">Ganti suasana</button></div><label class="muted" for="musicVolume">Volume</label><input id="musicVolume" type="range" min="0" max="0.35" step="0.01" value="0.12" style="width:100%" oninput="setAmbientVolume(this.value)"><div class="muted" id="musicHint" style="text-align:center;margin-top:12px">Tekan Putar musik. Audio mulai setelah disentuh karena aturan browser.</div></div></section>
 <section class="page" id="page-profile"><div class="heading"><div class="eyebrow">PERSONAL SPACE</div><h1>Your profile.</h1><p>Atur username dan akun FORTYHN kamu.</p></div><div class="profile"><div class="pic" id="initial">F</div><div><h3 id="welcome">Welcome to FORTYHN</h3><p class="muted">Username akun tersimpan di Firebase; nama tampilan lokal tetap bisa diubah.</p><input class="field" id="name" maxlength="24" placeholder="Nama panggilan"><button class="btn primary" onclick="saveName()">Simpan profil</button></div></div>
 <div class="panel" style="padding:20px;border-radius:22px;margin-top:15px">
   <div class="eyebrow">FORTYHN ACCOUNT</div><h3 style="margin:8px 0">Login & multiplayer identity</h3>
@@ -82,40 +82,13 @@ function setName(n){welcome.textContent='Welcome, '+n;initial.textContent=n[0].t
 function saveName(){const n=name.value.trim();if(!n)return toast('Masukkan nama dulu.');localStorage.setItem('fortyhn_name',n);setName(n);toast('Profil tersimpan.')}
 try{const n=localStorage.getItem('fortyhn_name');if(n){name.value=n;setName(n)}}catch(e){}
 
-const YOUTUBE_API_KEY='';
-async function searchTracks(){
- const q=document.getElementById('musicQuery').value.trim(),results=document.getElementById('musicResults');
- if(!q)return toast('Ketik judul lagu atau penyanyi dulu.');
- if(!YOUTUBE_API_KEY){
-  document.getElementById('musicHint').textContent='Pencarian otomatis belum aktif karena API key YouTube belum dipasang.';
-  results.innerHTML='';
-  const link=document.createElement('a');link.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q+' official music video');link.target='_blank';link.rel='noopener';link.className='btn primary';link.textContent='Cari "'+q+'" di YouTube';results.append(link);return;
- }
- results.textContent='Mencari video musik...';
- try{
-  const url='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=10&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(YOUTUBE_API_KEY);
-  const response=await fetch(url),data=await response.json();
-  if(!response.ok)throw new Error(data.error?.message||'Pencarian YouTube gagal.');
-  if(!data.items||!data.items.length){results.textContent='Lagu tidak ditemukan.';return;}
-  results.innerHTML='';
-  data.items.forEach(item=>{
-   const card=document.createElement('div');card.className='row';card.style.cssText='padding:10px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;align-items:center;flex-wrap:nowrap';
-   const art=document.createElement('img');art.src=item.snippet.thumbnails?.medium?.url||'';art.alt='';art.width=74;art.height=52;art.style.cssText='border-radius:9px;object-fit:cover;flex:none';
-   const info=document.createElement('div');info.style.cssText='min-width:0;flex:1';
-   const title=document.createElement('strong');title.textContent=item.snippet.title;title.style.cssText='display:block;font-size:11px;line-height:1.4';
-   const artist=document.createElement('span');artist.textContent=item.snippet.channelTitle;artist.style.cssText='display:block;color:var(--muted);font-size:9px;margin-top:4px';
-   const play=document.createElement('button');play.className='small';play.textContent='Putar';play.addEventListener('click',()=>playYoutubeVideo(item.id.videoId,item.snippet.title));
-   info.append(title,artist);card.append(art,info,play);results.append(card);
-  });
-  document.getElementById('musicHint').textContent=data.items.length+' hasil. Pilih video untuk memutar melalui YouTube.';
- }catch(e){results.textContent=e.message||'Pencarian gagal.';}
-}
-function playYoutubeVideo(videoId,title){
- const box=document.getElementById('musicEmbed');box.innerHTML='';
- const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&rel=0&playsinline=1';
- frame.title=title||'YouTube music player';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;box.append(frame);
- document.getElementById('musicHint').textContent='Durasi mengikuti video YouTube yang dipilih.';
-}
+/* Original procedural ambient music. No YouTube API or external track. */
+let ambientCtx=null, ambientNodes=[], ambientOn=false, ambientPreset=0, ambientMaster=null;
+const ambientPresets=[{name:'Midnight in FORTYHN',notes:[110,164.81,220,261.63]},{name:'Neon Rain',notes:[98,146.83,196,246.94]},{name:'Soft Horizon',notes:[130.81,196,261.63,329.63]}];
+function stopAmbient(){ambientNodes.forEach(n=>{try{if(n.stop)n.stop();if(n.disconnect)n.disconnect();}catch(e){}});ambientNodes=[];ambientOn=false;const b=document.getElementById('musicPlay');if(b)b.textContent='▶ Putar musik';}
+function toggleAmbient(){if(ambientOn){stopAmbient();return;}try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return toast('Browser ini belum mendukung Web Audio.');ambientCtx=ambientCtx||new AC();if(ambientCtx.state==='suspended')ambientCtx.resume();ambientMaster=ambientCtx.createGain();ambientMaster.gain.value=Number(document.getElementById('musicVolume').value);ambientMaster.connect(ambientCtx.destination);ambientPresets[ambientPreset].notes.forEach((hz,i)=>{const osc=ambientCtx.createOscillator(),gain=ambientCtx.createGain(),filter=ambientCtx.createBiquadFilter();osc.type=i===0?'sine':'triangle';osc.frequency.value=hz;filter.type='lowpass';filter.frequency.value=850;gain.gain.value=i===0?0.22:0.075;osc.connect(filter);filter.connect(gain);gain.connect(ambientMaster);osc.start();ambientNodes.push(osc,gain,filter);});ambientOn=true;document.getElementById('musicPlay').textContent='Ⅱ Jeda musik';document.getElementById('musicHint').textContent='Memutar '+ambientPresets[ambientPreset].name+'. Tab harus tetap terbuka.';}catch(e){toast('Audio tidak bisa dijalankan di browser ini.');}}
+function changeAmbient(){ambientPreset=(ambientPreset+1)%ambientPresets.length;const h=document.querySelector('#page-music h3');if(h)h.textContent=ambientPresets[ambientPreset].name;if(ambientOn){stopAmbient();toggleAmbient();}}
+function setAmbientVolume(v){if(ambientMaster)ambientMaster.gain.value=Number(v);}
 
 
 let room='',myMark='',board=Array(9).fill(''),turn='X',roomUnsub=null,roomRef=null,gameBusy=false;
