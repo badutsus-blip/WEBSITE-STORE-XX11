@@ -176,6 +176,7 @@ async function playOnline(index){
   finally{gameBusy=false;}
 }
 async function resetOnline(){
+  if(tttMode==='ai'){board=Array(9).fill('');tttAiBusy=false;drawBoard();return;}
   if(!currentUser||!roomRef)return toast('Masuk room dulu.');
   try{
     await fbDb.runTransaction(async tx=>{
@@ -318,7 +319,7 @@ function restartChess(){if(chessGame){chessAiThinking=false;chessGame.reset();ch
 let arcadeRoomRef=null,arcadeUnsub=null,arcadeKind='',arcadeMark='';
 async function createArcadeRoom(kind){
  if(!currentUser||!fbDb)return toast('Login akun FORTYHN dulu.');
- try{await leaveArcadeRoom();const code=randomCode(),ref=fbDb.collection('arcadeRooms').doc(code);const data={kind,hostUid:currentUser.uid,guestUid:null,status:'waiting',createdAt:firebase.firestore.FieldValue.serverTimestamp()};if(kind==='dice')Object.assign(data,{scores:[0,0],lastRoll:[0,0]});else Object.assign(data,{fen:'start',turn:'w'});await ref.set(data);arcadeRoomRef=ref;arcadeKind=kind;arcadeMark='X';document.getElementById(kind+'RoomStatus').textContent='Room '+code+' dibuat. Bagikan kode ini ke teman.';document.getElementById(kind+'RoomInput').value=code;subscribeArcadeRoom(code);}
+ try{await leaveArcadeRoom();const code=randomCode(),ref=fbDb.collection('arcadeRooms').doc(code);const data={kind,hostUid:currentUser.uid,guestUid:null,status:'waiting',createdAt:firebase.firestore.FieldValue.serverTimestamp()};if(kind==='dice')Object.assign(data,{scores:[0,0],lastRoll:[0,0],turn:0});else Object.assign(data,{fen:'start',turn:'w'});await ref.set(data);arcadeRoomRef=ref;arcadeKind=kind;arcadeMark='X';document.getElementById(kind+'RoomStatus').textContent='Room '+code+' dibuat. Bagikan kode ini ke teman.';document.getElementById(kind+'RoomInput').value=code;subscribeArcadeRoom(code);}
  catch(e){toast(e.message||'Gagal membuat room.');}
 }
 async function joinArcadeRoom(kind){
