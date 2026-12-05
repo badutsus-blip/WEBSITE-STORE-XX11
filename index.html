@@ -113,7 +113,7 @@ try{const n=localStorage.getItem('fortyhn_name');if(n){name.value=n;setName(n)}}
 /* Searchable, keyless public music catalog using Internet Archive's public endpoints. */
 let archiveMusicBusy=false,archiveCurrentTrack=null;
 function safeText(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async async function searchArchiveMusic(){
+async function searchArchiveMusic(){
  const query=document.getElementById('archiveMusicQuery').value.trim();
  const box=document.getElementById('archiveMusicResults'),hint=document.getElementById('archiveMusicHint');
  if(!query)return toast('Masukkan judul, artis, atau genre.');
