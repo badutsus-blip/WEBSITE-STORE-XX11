@@ -21,7 +21,7 @@
 <section class="page" id="page-games"><div class="heading"><div class="eyebrow">PLAY ZONE</div><h1>Play together.</h1><p>Tic Tac Toe online bisa dimainkan dua orang dari perangkat berbeda. Buat room lalu bagikan kodenya.</p></div><div class="gamesgrid"><article class="gamecard"><h3>🎲 Dice roll</h3><p>Lempar dadu virtual.</p><div class="die" id="die">⚄</div><div class="row" style="justify-content:center"><button class="btn primary" onclick="rollDice()">Roll dice</button></div></article>
 <article class="gamecard"><h3>⭕ Tic Tac Toe Online</h3><p>Buat room atau masukkan kode room teman. Pemain pertama X, pemain kedua O.</p><div class="roomtools"><button class="btn primary" onclick="createRoom()">Buat room</button><input class="field" id="roomInput" placeholder="Kode room teman" maxlength="6" style="text-transform:uppercase"><button class="btn" onclick="joinRoom()">Gabung room</button><button class="btn" onclick="leaveRoom()">Keluar</button></div><div class="divider"></div><div class="row"><span class="muted">Room:</span><strong id="roomCode">Belum masuk</strong><button class="small right" onclick="copyRoom()">Salin kode</button></div><div class="status" id="roomStatus">Atur koneksi Supabase untuk mengaktifkan multiplayer.</div><div class="board" id="ttt"></div><div class="status" id="tttstatus">Buat atau gabung room untuk mulai</div><div class="row" style="justify-content:center"><button class="btn" onclick="resetOnline()">Rematch</button></div></article></div>
 <div class="panel" style="padding:17px;border-radius:18px;margin-top:13px"><strong style="font-size:12px">Setup multiplayer (sekali saja)</strong><p class="muted">Supabase dipakai untuk komunikasi real-time. Buat project gratis di Supabase, lalu masukkan Project URL dan anon/public key di pengaturan koneksi di bawah. Jangan pernah masukkan service_role key.</p><button class="btn" onclick="document.getElementById('supabaseSetup').hidden=!document.getElementById('supabaseSetup').hidden">Pengaturan koneksi</button><div id="supabaseSetup" hidden style="margin-top:12px"><input class="field" id="sbUrl" placeholder="https://xxxx.supabase.co"><input class="field" id="sbKey" placeholder="Supabase anon / publishable key" style="margin-top:8px"><button class="btn primary" style="margin-top:8px" onclick="saveSupabase()">Simpan koneksi</button><p class="muted">Kredensial publik ini tersimpan di browser perangkat ini. Untuk live production, batasi akses project sesuai kebutuhan.</p><a href="https://supabase.com/dashboard" target="_blank" rel="noopener" style="font-size:10px;color:var(--cyan)">Buka Supabase Dashboard ↗</a></div></div></section>
-<section class="page" id="page-music"><div class="heading"><div class="eyebrow">LISTENING ROOM</div><h1>Your music, online.</h1><p>Putar musik melalui player resmi YouTube atau Spotify. Cari lagu di platformnya, lalu tempel link di sini.</p></div><div class="musicbox"><div class="musicchoice"><button class="choice" onclick="setMusicMode('youtube')"><strong>▶ YouTube</strong><small>Video & music player</small></button><button class="choice" onclick="setMusicMode('spotify')"><strong>◉ Spotify</strong><small>Official Spotify embed</small></button></div><div class="musicinput"><input class="field" id="musicUrl" placeholder="Tempel link YouTube atau Spotify di sini"><button class="btn primary" onclick="loadMusic()">Putar</button></div><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="muted" id="musicHint">Pilih YouTube atau Spotify lalu tempel link lagu.</span><button class="small" onclick="searchMusic()">Cari lagu ↗</button></div><div class="embed" id="musicEmbed" style="display:grid;place-items:center;color:#88899d;font-size:11px">Player akan muncul di sini</div><p class="muted">Catatan: pemutaran mengikuti aturan resmi YouTube/Spotify. Beberapa fitur atau lagu mungkin meminta login, dan pemutaran di background bergantung pada aplikasi/akun platform.</p></div></section>
+<section class="page" id="page-music"><div class="heading"><div class="eyebrow">LISTENING ROOM</div><h1>Your music, online.</h1><p>Putar musik melalui player resmi YouTube atau Spotify. Pencarian judul langsung sedang disiapkan; untuk sementara tempel link dari platform.</p></div><div class="musicbox"><div class="musicchoice"><button class="choice" onclick="setMusicMode('youtube')"><strong>▶ YouTube</strong><small>Video & music player</small></button><button class="choice" onclick="setMusicMode('spotify')"><strong>◉ Spotify</strong><small>Official Spotify embed</small></button></div><div class="musicinput"><input class="field" id="musicUrl" placeholder="Tempel link YouTube atau Spotify di sini"><button class="btn primary" onclick="loadMusic()">Putar</button></div><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="muted" id="musicHint">Pilih YouTube atau Spotify lalu tempel link lagu.</span><button class="small" onclick="searchMusic()">Cari lagu ↗</button></div><div class="embed" id="musicEmbed" style="display:grid;place-items:center;color:#88899d;font-size:11px">Player akan muncul di sini</div><p class="muted">Catatan: pemutaran mengikuti aturan resmi YouTube/Spotify. Beberapa fitur atau lagu mungkin meminta login, dan pemutaran di background bergantung pada aplikasi/akun platform.</p></div></section>
 <section class="page" id="page-profile"><div class="heading"><div class="eyebrow">PERSONAL SPACE</div><h1>Your profile.</h1><p>Atur nama tampilan di perangkat ini.</p></div><div class="profile"><div class="pic" id="initial">F</div><div><h3 id="welcome">Welcome to FORTYHN</h3><p class="muted">Nama ini hanya disimpan secara lokal di browser.</p><input class="field" id="name" maxlength="24" placeholder="Nama panggilan"><button class="btn primary" onclick="saveName()">Simpan profil</button></div></div>
 <div class="panel" style="padding:20px;border-radius:22px;margin-top:15px">
   <div class="eyebrow">FORTYHN ACCOUNT</div><h3 style="margin:8px 0">Login & multiplayer identity</h3>
@@ -33,6 +33,9 @@
     <div class="row" style="margin-top:8px"><button class="btn primary" onclick="signUpEmail()">Daftar</button><button class="btn" onclick="signInEmail()">Login</button><button class="btn" onclick="signInGoogle()">Login Google</button></div>
   </div>
   <div id="accountTools" hidden>
+    <input class="field" id="setUsername" maxlength="20" placeholder="Buat username kamu (3-20 karakter)" style="margin:8px 0">
+    <div class="row"><button class="btn primary" onclick="saveAccountUsername()">Simpan username</button></div>
+    <div class="divider"></div>
     <input class="field" id="usernameSearch" maxlength="20" placeholder="Cari username teman (tanpa @)" style="margin:8px 0">
     <div class="row"><button class="btn primary" onclick="findUsername()">Cari username</button><button class="btn" onclick="signOutFortyhn()">Logout</button></div>
     <p class="muted" id="usernameResult"></p>
@@ -66,7 +69,15 @@ try{const u=localStorage.getItem('fortyhn_sb_url'),k=localStorage.getItem('forty
 function randomCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
 async function createRoom(){if(!sb)return toast('Atur koneksi Supabase dulu.');await leaveRoom();room=randomCode();host=true;myMark='X';board=Array(9).fill('');turn='X';await connectRoom();roomCode.textContent=room;roomStatus.textContent='Room dibuat. Bagikan kode ke temanmu.';drawBoard()}
 async function joinRoom(){if(!sb)return toast('Atur koneksi Supabase dulu.');const code=roomInput.value.trim().toUpperCase();if(code.length<4)return toast('Masukkan kode room.');await leaveRoom();room=code;host=false;myMark='O';await connectRoom();roomCode.textContent=room;roomStatus.textContent='Bergabung ke room. Menunggu host dan sinkronisasi...';channel.send({type:'broadcast',event:'sync-request',payload:{}});drawBoard()}
-async function connectRoom(){channel=sb.channel('fortyhn-room-'+room,{config:{broadcast:{self:false}}});channel.on('broadcast',{event:'state'},({payload})=>{if(!host&&payload){board=payload.board||board;turn=payload.turn||'X';drawBoard();roomStatus.textContent='Terhubung · Kamu pemain O'}}).on('broadcast',{event:'sync-request'},()=>{if(host)sendState()}).on('broadcast',{event:'reset'},()=>{board=Array(9).fill('');turn='X';drawBoard()}).subscribe(status=>{if(status==='SUBSCRIBED'){online=true;if(host)sendState();else channel.send({type:'broadcast',event:'sync-request',payload:{}})}})}
+async function connectRoom(){channel=sb.channel('fortyhn-room-'+room,{config:{broadcast:{self:false}}});channel.on('broadcast',{event:'state'},({payload})=>{
+  if(payload && Array.isArray(payload.board) && payload.board.length===9 &&
+     payload.board.every(v=>v===''||v==='X'||v==='O') &&
+     (payload.turn===''||payload.turn==='X'||payload.turn==='O')){
+    board=payload.board.slice();turn=payload.turn;drawBoard();
+    roomStatus.textContent='Terhubung · Room '+room;
+    if(!turn) tttstatus.textContent='Permainan selesai atau seri.';
+  }
+}).on('broadcast',{event:'sync-request'},()=>{if(host)sendState()}).on('broadcast',{event:'reset'},()=>{board=Array(9).fill('');turn='X';drawBoard()}).subscribe(status=>{if(status==='SUBSCRIBED'){online=true;if(host)sendState();else channel.send({type:'broadcast',event:'sync-request',payload:{}})}})}
 function sendState(){if(channel)channel.send({type:'broadcast',event:'state',payload:{board,turn}})}
 function drawBoard(){ttt.innerHTML=board.map((v,i)=>'<button onclick="playOnline('+i+')">'+(v||'')+'</button>').join('');tttstatus.textContent=online?(myMark?(turn===myMark?'Giliran kamu ('+myMark+')':'Menunggu lawan ('+(turn)+')'):'Room aktif'):'Buat atau gabung room untuk mulai'}
 function playOnline(i){if(!online||!room)return toast('Masuk room dulu.');if(board[i]||turn!==myMark)return;if(board.some(Boolean)&&board.length!==9)return;board[i]=myMark;const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];const won=wins.some(w=>w.every(n=>board[n]===myMark));const tie=!won&&board.every(Boolean);turn=won||tie?'':(turn==='X'?'O':'X');drawBoard();sendState();if(won)tttstatus.textContent='Kamu menang!';if(tie)tttstatus.textContent='Seri!'}
@@ -97,8 +108,13 @@ try {
       const snap=await fbDb.collection('users').doc(user.uid).get();
       const profile=snap.exists?snap.data():{};
       status.textContent='Login sebagai '+(profile.username?'@'+profile.username:user.email||user.displayName||'akun Google');
-      if(profile.username){setName(profile.username);}
-      else status.textContent += ' · Atur username di bawah.';
+      if(profile.username){
+        setName(profile.username);
+        const usernameInput=document.getElementById('setUsername');
+        if(usernameInput) usernameInput.value=profile.username;
+      } else {
+        status.textContent += ' · Buat username di bawah.';
+      }
     } else {
       forms.hidden=false; tools.hidden=true; status.textContent='Belum login. Daftar atau login untuk memakai akun FORTYHN.';
     }
@@ -113,10 +129,17 @@ async function claimUsername(uid, raw, email=''){
   await fbDb.runTransaction(async tx=>{
     const existing=await tx.get(unameRef);
     if(existing.exists && existing.data().uid!==uid) throw new Error('Username sudah dipakai. Coba nama lain.');
-    tx.set(unameRef,{uid:uid});
+    if(!existing.exists) tx.set(unameRef,{uid:uid});
     tx.set(userRef,{username:username,email:email||'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
   });
   setName(username); toast('Username @'+username+' berhasil disimpan.');
+}
+async function saveAccountUsername(){
+  try{
+    if(!currentUser) return toast('Login dulu.');
+    const raw=document.getElementById('setUsername').value;
+    await claimUsername(currentUser.uid,raw,currentUser.email||'');
+  }catch(e){toast(e.message||'Username gagal disimpan.');}
 }
 async function signUpEmail(){
   try{
