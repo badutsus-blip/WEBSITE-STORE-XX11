@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "FORTYHN — Digital Universe",
+  "short_name": "FORTYHN",
+  "description": "FORTYHN digital store, games, music, and profile.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111318",
+  "theme_color": "#111318",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
