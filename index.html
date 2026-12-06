@@ -955,12 +955,22 @@ function playFortyhnAudio(trackId,title,artist){
  const mini=document.getElementById('fortyhnMiniPlayer');if(mini)mini.hidden=false;
  document.getElementById('fortyhnMiniTitle').textContent=title;document.getElementById('fortyhnMiniArtist').textContent=artist;
  const cover=document.getElementById('fortyhnMiniCover'),disc=document.querySelector('#fortyhnMiniPlayer .mini-disc');
- if(cover){cover.hidden=true;cover.removeAttribute('src');}
+ if(cover){cover.hidden=true;cover.removeAttribute('src');cover.onload=null;cover.onerror=null;}
  if(disc)disc.classList.remove('has-cover');
- fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+trackId))
-  .then(r=>{if(!r.ok)throw new Error('Cover tidak tersedia');return r.json();})
-  .then(data=>{if(!currentFortyhnTrack||currentFortyhnTrack.id!==trackId||!data.thumbnail_url)return;if(cover){cover.src=data.thumbnail_url;cover.alt='Cover '+title;cover.hidden=false;if(disc)disc.classList.add('has-cover');}})
-  .catch(()=>{});
+ const searchTerm=encodeURIComponent([title,artist].filter(x=>x&&x!=='Pilihan kamu'&&x!=='Spotify').join(' '));
+ if(searchTerm)fetch('https://itunes.apple.com/search?term='+searchTerm+'&entity=song&limit=10')
+  .then(r=>{if(!r.ok)throw new Error('Artwork tidak tersedia');return r.json();})
+  .then(data=>{
+   if(!currentFortyhnTrack||currentFortyhnTrack.id!==trackId||!data.results||!data.results.length)return;
+   const clean=v=>(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+   const match=data.results.find(x=>clean(x.trackName).includes(clean(title))||clean(title).includes(clean(x.trackName)))||data.results[0];
+   if(!match.artworkUrl100||!cover)return;
+   cover.alt='Cover '+title;
+   cover.onload=()=>{if(disc)disc.classList.add('has-cover');};
+   cover.onerror=()=>{cover.hidden=true;if(disc)disc.classList.remove('has-cover');};
+   cover.src=match.artworkUrl100.replace('100x100','600x600');
+   cover.hidden=false;
+  }).catch(()=>{});
  renderFortyhnRecent();
 }
 function loadFortyhnAudio(){
