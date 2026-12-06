@@ -200,6 +200,17 @@ html[data-theme="light"] .install-toggle{background:#20201e;color:#fff;border-co
 .lyrics-result{white-space:pre-wrap;line-height:1.9;text-align:center;max-height:360px;overflow:auto;padding:18px;border-radius:16px;background:#ffffff09;color:var(--text);font-size:14px}
 .lyrics-result.synced-lyrics{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
+</style><style>
+.recent-wrap{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.recent-list{display:grid;gap:7px;margin-top:10px}
+.recent-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text)}
+.recent-item .recent-note{margin-left:auto;color:var(--muted);font-size:11px}
+.fortyhn-mini{position:fixed;z-index:9998;right:22px;bottom:20px;width:min(340px,calc(100vw - 28px));display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 12px 40px #0003;backdrop-filter:blur(18px)}
+.fortyhn-mini[hidden]{display:none!important}.mini-disc{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#b18cff,#57d7d0);color:#15131b}
+.mini-meta{min-width:0;flex:1}.mini-meta strong,.mini-meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mini-meta small{color:var(--muted);margin-top:3px}
+.mini-open{border:0;border-radius:12px;padding:9px 11px;background:var(--accent);color:#171717;font-weight:700}
+@media(max-width:800px){.fortyhn-mini{right:10px;bottom:82px;width:min(340px,calc(100vw - 20px))}}
+@media(prefers-reduced-motion:reduce){.fortyhn-mini{backdrop-filter:none}}
 </style></head><body>
 <div class="app"><header class="top"><a class="brand" href="#" onclick="showPage('home');return false">FORTYHN<b>.</b></a><div class="tag">YOUR DIGITAL UNIVERSE</div><button class="install-toggle" id="installAppBtn" type="button" onclick="installFortyhn()" hidden>＋ <span>Install App</span></button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Ganti mode tampilan">☾ <span>Gelap</span></button><button class="avatar" id="topAvatar" onclick="showPage('profile')">F</button></header>
 <div class="layout"><aside class="side"><div class="side-label">MAIN MENU</div><div id="desktopNav"><button class="navbtn active" data-page="home" onclick="showPage('home')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="navcopy"><strong>Home</strong><small>Ringkasan</small></span></button><button class="navbtn " data-page="store" onclick="showPage('store')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8l2-5h14l2 5M8 13h3"/></svg></span><span class="navcopy"><strong>Store</strong><small>Produk digital</small></span></button><button class="navbtn " data-page="games" onclick="showPage('games')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01M5 7h14a3 3 0 0 1 3 3v7a2 2 0 0 1-3.2 1.6L16 16H8l-2.8 2.6A2 2 0 0 1 2 17v-7a3 3 0 0 1 3-3z"/></svg></span><span class="navcopy"><strong>Games</strong><small>Pilih permainan</small></span></button><button class="navbtn " data-page="music" onclick="showPage('music')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/></svg></span><span class="navcopy"><strong>Music</strong><small>Cari & putar lagu</small></span></button><button class="navbtn " data-page="profile" onclick="showPage('profile')"><span class="navicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="navcopy"><strong>Profile</strong><small>Akun kamu</small></span></button></div><div class="side-foot">FORTYHN<br>One space for your digital life.</div></aside><main class="content">
@@ -248,6 +259,7 @@ html[data-theme="light"] .install-toggle{background:#20201e;color:#fff;border-co
       <button class="choice" onclick="playFortyhnAudio('1p80LdxRV74UKvL8gnD7ky','Blank Space','Taylor Swift')"><strong>✨ Blank Space</strong><small>Taylor Swift</small></button>
       <button class="choice" onclick="playFortyhnAudio('1AMTzIrGyCvI9qbGBQCCGv','Merry Christmas','Ed Sheeran & Elton John')"><strong>🎄 Merry Christmas</strong><small>Ed Sheeran & Elton John</small></button>
     </div>
+    <div class="recent-wrap"><div class="row" style="justify-content:space-between;align-items:center"><strong>Recently Played</strong><small class="muted">Terakhir diputar</small></div><div id="fortyhnRecentList" class="recent-list"><div class="muted">Belum ada riwayat lagu.</div></div></div>
     <div class="musicinput"><input class="field" id="fortyhnSpotifyQuery" placeholder="Tempel link lagu Spotify..." onkeydown="if(event.key==='Enter')loadFortyhnAudio()"><button class="btn primary" onclick="loadFortyhnAudio()">Buka lagu</button></div>
     <div class="muted" id="fortyhnMusicHint">Pilih lagu di atas atau tempel link Spotify.</div>
     <div class="music-tabs"><button class="btn primary" id="musicTabPlayer" onclick="switchMusicTab('player')">♫ Pemutar</button><button class="btn" id="musicTabLyrics" onclick="switchMusicTab('lyrics')">Lirik</button></div>
@@ -624,6 +636,11 @@ try{const n=localStorage.getItem('fortyhn_name');if(n){name.value=n;setName(n)}}
 /* FORTYHN embedded music player */
 function switchMusicTab(tab){const p=tab==='player';document.getElementById('musicPlayerPane').hidden=!p;document.getElementById('musicLyricsPane').hidden=p;document.getElementById('musicTabPlayer').classList.toggle('primary',p);document.getElementById('musicTabLyrics').classList.toggle('primary',!p);}
 function findFortyhnLyrics(){const title=document.getElementById('lyricsTrack').value.trim(),artist=document.getElementById('lyricsArtist').value.trim(),out=document.getElementById('fortyhnLyricsResult');if(!title||!artist){out.textContent='Isi judul lagu dan nama artis dulu.';return;}out.textContent='Sedang mencari lirik...';fetch('https://lrclib.net/api/get?track_name='+encodeURIComponent(title)+'&artist_name='+encodeURIComponent(artist)).then(r=>{if(!r.ok)throw new Error('Lirik tidak ditemukan');return r.json();}).then(data=>{const lyrics=data.syncedLyrics||data.plainLyrics;if(!lyrics)throw new Error('Lirik belum tersedia untuk lagu ini.');out.textContent=lyrics;out.classList.toggle('synced-lyrics',!!data.syncedLyrics);}).catch(()=>{out.textContent='Lirik belum ditemukan atau layanan sedang tidak tersedia. Coba periksa judul dan artis.';});}
+function getFortyhnRecent(){try{return JSON.parse(localStorage.getItem('fortyhn_recent_tracks')||'[]').slice(0,6)}catch(e){return []}}
+function renderFortyhnRecent(){
+ const box=document.getElementById('fortyhnRecentList');if(!box)return;const tracks=getFortyhnRecent();
+ box.innerHTML=tracks.length?tracks.map(t=>'<button class="recent-item" onclick="playFortyhnAudio(\''+t.id+'\',\''+String(t.title).replace(/['\\\\]/g,'')+'\',\''+String(t.artist).replace(/['\\\\]/g,'')+'\')"><span>♫</span><span style="min-width:0;flex:1"><strong>'+escapeHtml(t.title)+'</strong><small class="muted">'+escapeHtml(t.artist)+'</small></span><span class="recent-note">Putar</span></button>').join(''):'<div class="muted">Belum ada riwayat lagu.</div>';
+}
 function playFortyhnAudio(trackId,title,artist){
  if(!/^[a-zA-Z0-9]{22}$/.test(trackId)){toast('ID lagu tidak valid.');return;}
  const player=document.getElementById('fortyhnSpotifyPlayer');
@@ -632,6 +649,10 @@ function playFortyhnAudio(trackId,title,artist){
  document.getElementById('fortyhnNowArtist').textContent=artist;
  document.getElementById('fortyhnMusicHint').textContent='Memuat pemutar audio Spotify... Tekan Play pada pemutar di bawah.';
  const lyricTitle=document.getElementById('lyricsTrack'),lyricArtist=document.getElementById('lyricsArtist');if(lyricTitle)lyricTitle.value=title;if(lyricArtist)lyricArtist.value=artist;
+ let tracks=getFortyhnRecent().filter(t=>t.id!==trackId);tracks.unshift({id:trackId,title,artist});try{localStorage.setItem('fortyhn_recent_tracks',JSON.stringify(tracks.slice(0,6)))}catch(e){}
+ const mini=document.getElementById('fortyhnMiniPlayer');if(mini)mini.hidden=false;
+ document.getElementById('fortyhnMiniTitle').textContent=title;document.getElementById('fortyhnMiniArtist').textContent=artist;
+ renderFortyhnRecent();
 }
 function loadFortyhnAudio(){
  const value=document.getElementById('fortyhnSpotifyQuery').value.trim();let id=value;
@@ -1011,4 +1032,5 @@ async function findUsername(){
 }
 
 renderProducts();watchStoreProducts();renderCart();drawBoard();if(location.hash==='#chess')chessInit();if(location.hash&&menu.some(x=>x[0]===location.hash.slice(1)))showPage(location.hash.slice(1));
-</script></body></html>
+renderFortyhnRecent();
+</script><div class="fortyhn-mini" id="fortyhnMiniPlayer" hidden><div class="mini-disc">♫</div><div class="mini-meta"><strong id="fortyhnMiniTitle">Belum ada lagu</strong><small id="fortyhnMiniArtist">FORTYHN Music</small></div><button class="mini-open" onclick="showPage('music')">Buka</button></div></body></html>
