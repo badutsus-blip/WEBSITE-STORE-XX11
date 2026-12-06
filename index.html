@@ -327,6 +327,83 @@ html[data-theme="light"] .install-toggle{background:#20201e;color:#fff;border-co
 @media(max-width:760px){.hero-liquid{min-height:590px;align-items:flex-start;padding:30px 24px}.hero-copy{max-width:100%}.hero-liquid h1{font-size:clamp(46px,11vw,68px);letter-spacing:-3.5px}.hero-art{top:auto;bottom:0;right:4%;width:64%;height:48%;transform:none;opacity:.9}.hero-glass-main{width:44%;top:15%;left:28%}.hero-float-store{top:8%;right:0}.hero-float-game{bottom:10%;left:0}.hero-float-music{bottom:0;right:0}.hero-footnote{margin-top:22px}}
 @media(max-width:420px){.hero-liquid{min-height:570px;padding:25px 19px}.hero-kicker{font-size:8px;letter-spacing:2px}.hero-liquid p{font-size:12px}.hero-cta,.hero-cta-secondary{min-height:48px;padding:0 16px;font-size:10px}.hero-art{width:72%;height:43%}.hero-footnote{font-size:7px;gap:6px}}
 @media(prefers-reduced-motion:reduce){.hero-liquid:after,.hero-art-orbit,.hero-glass-main,.hero-float-card,.hero-live-dot{animation:none!important}.hero-cta,.hero-cta-secondary{transition:none!important}}
+</style><style>
+/* Home experience v2 */
+.home-discover{margin-top:42px}
+.discover-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;gap:16px}
+.discover-kicker{display:flex;align-items:center;gap:9px;color:#d7c18e;font-size:9px;font-weight:900;letter-spacing:2.8px}
+.discover-kicker span{width:7px;height:7px;border-radius:50%;background:#8fe1cc;box-shadow:0 0 12px #8fe1cc88}
+.discover-heading h2{font:800 clamp(30px,4vw,46px)/1.1 Manrope;margin:12px 0 8px;letter-spacing:-2px;color:#f4f2f7}
+.discover-heading h2 em{font-style:normal;background:linear-gradient(95deg,#d9c18d,#c9b9ff,#91dfd5);background-clip:text;-webkit-background-clip:text;color:transparent}
+.discover-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.discover-index{padding:8px 11px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:10px;letter-spacing:1px;white-space:nowrap}
+.discover-index i{font-style:normal;color:#d5bd89;margin:0 4px}
+.home-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.home-feature{min-width:0;min-height:190px;text-align:left;display:flex;flex-direction:column;align-items:stretch;padding:19px;border-radius:23px;border:1px solid #ffffff18;background:linear-gradient(145deg,#ffffff0d,#ffffff04);color:inherit;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.home-feature:before{content:"";position:absolute;width:170px;height:170px;right:-75px;top:-90px;border-radius:50%;background:var(--feature-glow,#b9a5ff22);filter:blur(4px);transition:transform .5s}
+.home-feature:hover{transform:translateY(-4px);border-color:#d6c28b66;box-shadow:0 16px 35px #0002}
+.home-feature:hover:before{transform:scale(1.5)}
+.home-feature-store{--feature-glow:#c8a66d30}.home-feature-games{--feature-glow:#8d80ed30}.home-feature-music{--feature-glow:#70cfc230}.home-feature-profile{--feature-glow:#df9fc630}
+.feature-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;position:relative}
+.feature-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:#ffffff0d;border:1px solid #ffffff12}
+.feature-icon svg{width:22px;height:22px;fill:none;stroke:#d7bd86;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feature-arrow{font-size:19px;color:#bcb8ca;transition:transform .2s,color .2s}
+.home-feature:hover .feature-arrow{transform:translate(3px,-3px);color:#e4cc97}
+.feature-name{font:800 17px Manrope;color:#f2f0f6;margin-bottom:6px;position:relative}
+.feature-desc{font-size:10px;line-height:1.6;color:var(--muted);max-width:250px;position:relative}
+.feature-tag{margin-top:auto;padding-top:17px;font-size:8px;font-weight:900;letter-spacing:1.7px;color:#c9b581;position:relative}
+.home-bottom-line{display:flex;justify-content:space-between;gap:10px;margin-top:19px;padding-top:13px;border-top:1px solid var(--line);font-size:8px;font-weight:800;letter-spacing:1.4px;color:var(--muted)}
+.home-bottom-line b{color:#d8c28e;margin-left:5px}
+@media(max-width:760px){
+.hero-liquid{min-height:475px;padding:27px 22px 20px;align-items:flex-start}
+.hero-copy{max-width:100%}
+.hero-liquid h1{font-size:clamp(43px,10vw,62px);letter-spacing:-3px;margin:22px 0 13px}
+.hero-kicker{font-size:8px;letter-spacing:2px}
+.hero-liquid p{font-size:12px;line-height:1.65;max-width:340px}
+.hero-actions{margin-top:18px;gap:9px}
+.hero-cta,.hero-cta-secondary{min-height:45px;padding:0 15px;font-size:10px}
+.hero-footnote{margin-top:18px;font-size:7px;gap:7px}
+.hero-art{top:auto;bottom:5px;right:2%;width:58%;height:37%;transform:none;opacity:.72}
+.hero-art-orbit{width:78%;top:8%;left:12%}
+.hero-glass-main{width:39%;top:17%;left:31%;border-radius:27%}
+.hero-glass-symbol{font-size:30px}
+.hero-glass-main strong{font-size:12px;letter-spacing:2px}
+.hero-glass-main small{font-size:6px}
+.hero-float-card{padding:8px 10px;border-radius:13px;column-gap:7px}
+.hero-float-card span{font-size:15px}
+.hero-float-card b{font-size:8px}
+.hero-float-card small{font-size:7px}
+.hero-float-store{top:8%;right:0}
+.hero-float-game{bottom:13%;left:0}
+.hero-float-music{bottom:0;right:0}
+.home-discover{margin-top:30px}
+.discover-heading{margin-bottom:15px}
+.discover-heading h2{font-size:32px;letter-spacing:-1.5px}
+.discover-heading p{font-size:11px}
+.home-feature-grid{gap:10px}
+.home-feature{min-height:168px;padding:15px;border-radius:19px}
+.feature-top{margin-bottom:15px}
+.feature-icon{width:39px;height:39px;border-radius:13px}
+.feature-name{font-size:15px}
+.feature-desc{font-size:9px}
+.feature-tag{font-size:7px;padding-top:13px}
+.home-bottom-line{font-size:7px;letter-spacing:1px}
+}
+@media(max-width:420px){
+.hero-liquid{min-height:455px;padding:24px 18px 18px}
+.hero-liquid h1{font-size:clamp(40px,10.5vw,53px);letter-spacing:-2.8px}
+.hero-liquid p{font-size:11px;max-width:290px}
+.hero-art{width:58%;height:35%;bottom:4px;opacity:.66}
+.hero-footnote{font-size:6px;letter-spacing:1.2px;gap:6px}
+.home-discover{margin-top:26px}
+.discover-heading h2{font-size:29px}
+.discover-heading p{font-size:10px}
+.discover-index{font-size:8px;padding:7px 9px}
+.home-feature{min-height:160px;padding:13px}
+.feature-name{font-size:14px}
+.feature-desc{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.home-feature,.home-feature:before,.feature-arrow{transition:none!important}}
 </style></head><body>
 <div class="app"><header class="top"><a class="brand" href="#" onclick="showPage('home');return false">FORTYHN<b>.</b></a><div class="tag">YOUR DIGITAL UNIVERSE</div><button class="install-toggle" id="installAppBtn" type="button" onclick="installFortyhn()" hidden>＋ <span>Install App</span></button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Ganti mode tampilan">☾ <span>Gelap</span></button><button class="avatar" id="topAvatar" onclick="showPage('profile')">F</button></header>
 <div class="layout"><aside class="side"><div class="side-label">MAIN MENU</div><div id="desktopNav"><button class="navbtn active" data-page="home" onclick="showPage('home')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="navcopy"><strong>Home</strong><small>Ringkasan</small></span></button><button class="navbtn " data-page="store" onclick="showPage('store')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8l2-5h14l2 5M8 13h3"/></svg></span><span class="navcopy"><strong>Store</strong><small>Produk digital</small></span></button><button class="navbtn " data-page="games" onclick="showPage('games')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01M5 7h14a3 3 0 0 1 3 3v7a2 2 0 0 1-3.2 1.6L16 16H8l-2.8 2.6A2 2 0 0 1 2 17v-7a3 3 0 0 1 3-3z"/></svg></span><span class="navcopy"><strong>Games</strong><small>Pilih permainan</small></span></button><button class="navbtn " data-page="music" onclick="showPage('music')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/></svg></span><span class="navcopy"><strong>Music</strong><small>Cari & putar lagu</small></span></button><button class="navbtn " data-page="profile" onclick="showPage('profile')"><span class="navicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="navcopy"><strong>Profile</strong><small>Akun kamu</small></span></button></div><div class="side-foot">FORTYHN<br>One space for your digital life.</div></aside><main class="content">
@@ -340,11 +417,17 @@ html[data-theme="light"] .install-toggle{background:#20201e;color:#fff;border-co
 <div class="hero-footnote"><span class="hero-live-dot"></span> STORE <i></i> GAMES <i></i> MUSIC <i></i> YOUR SPACE</div>
 </div>
 <div class="hero-art" aria-hidden="true"><div class="hero-art-orbit"></div><div class="hero-glass hero-glass-main"><span class="hero-glass-symbol">✦</span><strong>FORTYHN</strong><small>YOUR DIGITAL SPACE</small></div><div class="hero-float-card hero-float-store"><span>▣</span><b>STORE</b><small>Explore more</small></div><div class="hero-float-card hero-float-game"><span>◈</span><b>GAMES</b><small>Play together</small></div><div class="hero-float-card hero-float-music"><span>♫</span><b>MUSIC</b><small>Find your flow</small></div></div>
-</div></div><div class="heading"><div class="eyebrow">DISCOVER</div><h1>Choose your space.</h1><p>Pilih menu untuk masuk ke halaman khususnya.</p></div><div class="tiles">
-<div class="tile" onclick="showPage('store')"><div class="tileicon"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8l2-5h14l2 5M8 13h3"/></svg></div><h3>Digital Store</h3><p>Premium apps, pulsa, kuota dan voucher.</p></div>
-<div class="tile" onclick="showPage('games')"><div class="tileicon"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01M5 7h14a3 3 0 0 1 3 3v7a2 2 0 0 1-3.2 1.6L16 16H8l-2.8 2.6A2 2 0 0 1 2 17v-7a3 3 0 0 1 3-3z"/></svg></div><h3>Games</h3><p>Mini games dan multiplayer online.</p></div>
-<div class="tile" onclick="showPage('music')"><div class="tileicon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/></svg></div><h3>Music</h3><p>Putar musik lewat YouTube atau Spotify.</p></div>
-<div class="tile" onclick="showPage('profile')"><div class="tileicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Profile</h3><p>Atur nama dan personalisasi akun.</p></div></div><div class="stats"><div class="stat"><b>01</b><small>Digital store</small></div><div class="stat"><b>02</b><small>Play together</small></div><div class="stat"><b>03</b><small>Music room</small></div></div></section>
+</div>
+<div class="home-discover">
+<div class="discover-heading"><div><div class="discover-kicker"><span></span> EXPLORE FORTYHN</div><h2>Choose your <em>space.</em></h2><p>Semua yang kamu butuhkan, tinggal satu sentuhan.</p></div><div class="discover-index">01 <i>/</i> 04</div></div>
+<div class="home-feature-grid">
+<button class="home-feature home-feature-store" onclick="showPage('store')"><span class="feature-top"><span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8l2-5h14l2 5M8 13h3"/></svg></span><span class="feature-arrow">↗</span></span><span class="feature-name">Digital Store</span><span class="feature-desc">Premium apps, pulsa, kuota dan voucher.</span><span class="feature-tag">SHOP DIGITAL</span></button>
+<button class="home-feature home-feature-games" onclick="showPage('games')"><span class="feature-top"><span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01M5 7h14a3 3 0 0 1 3 3v7a2 2 0 0 1-3.2 1.6L16 16H8l-2.8 2.6A2 2 0 0 1 2 17v-7a3 3 0 0 1 3-3z"/></svg></span><span class="feature-arrow">↗</span></span><span class="feature-name">Games</span><span class="feature-desc">Mini games dan multiplayer bareng teman.</span><span class="feature-tag">PLAY TOGETHER</span></button>
+<button class="home-feature home-feature-music" onclick="showPage('music')"><span class="feature-top"><span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/></svg></span><span class="feature-arrow">↗</span></span><span class="feature-name">Music</span><span class="feature-desc">Temukan musik dan nikmati suasananya.</span><span class="feature-tag">YOUR SOUNDTRACK</span></button>
+<button class="home-feature home-feature-profile" onclick="showPage('profile')"><span class="feature-top"><span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="feature-arrow">↗</span></span><span class="feature-name">Your Profile</span><span class="feature-desc">Kelola akun dan personalisasi ruangmu.</span><span class="feature-tag">MAKE IT YOURS</span></button>
+</div>
+<div class="home-bottom-line"><span>FORTYHN OS</span><span>ONE SPACE FOR YOUR DIGITAL LIFE <b>✦</b></span></div>
+</div></section>
 <section class="page" id="page-store"><div class="heading"><div class="eyebrow">DIGITAL STORE</div><h1>Find your essentials.</h1><p>Katalog produk digital FORTYHN. Harga dan ketersediaan dikonfirmasi sebelum pemesanan.</p></div><div class="cart-toolbar"><div><strong>Keranjang</strong><div class="muted" id="cartSummary">Belum ada produk dipilih.</div></div><button class="btn" type="button" onclick="toggleCart()">Lihat keranjang <span class="cart-count" id="cartCount">0</span></button></div><div class="cart-panel" id="cartPanel" hidden><strong>Keranjang belanja</strong><div id="cartItems"></div><div class="cart-total"><span id="cartTotalLabel">0 produk</span><strong id="cartTotal">Dikonfirmasi admin</strong></div><p class="muted">Checkout membuat pesanan dan membuka WhatsApp admin untuk konfirmasi. Setelah admin memberi instruksi pembayaran, kirim bukti transfer melalui riwayat pesanan.</p><div class="row"><button class="btn" onclick="clearCart()">Kosongkan</button><button class="btn primary" onclick="checkoutCart()">Checkout via WhatsApp</button></div></div>
 <div class="store-search"><span aria-hidden="true">⌕</span><input id="storeSearch" type="search" placeholder="Cari produk... contoh Spotify, pulsa, kuota" oninput="searchProducts(this.value)" autocomplete="off"><button type="button" onclick="clearStoreSearch()" aria-label="Hapus pencarian">×</button></div>
 <div class="filters"><button class="pill active" onclick="filterProducts('all',this)">Semua</button><button class="pill" onclick="filterProducts('premium',this)">Premium apps</button><button class="pill" onclick="filterProducts('pulsa',this)">Pulsa</button><button class="pill" onclick="filterProducts('kuota',this)">Kuota</button><button class="pill" onclick="filterProducts('gaming',this)">Gaming</button><button class="pill" onclick="filterProducts('digital',this)">Digital</button></div>
