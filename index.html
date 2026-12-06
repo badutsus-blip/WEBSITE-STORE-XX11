@@ -158,6 +158,26 @@ html[data-theme="light"] .install-toggle{background:#20201e;color:#fff;border-co
 .cell-controls .btn{min-width:54px;min-height:44px}
 @media(max-width:520px){.modern-game{padding:12px}.modern-games{grid-template-columns:1fr}#geoOptions{grid-template-columns:1fr 1fr}}
 
+</style><style>
+.geo-game{padding:clamp(16px,4vw,28px);overflow:hidden}
+.geo-categories{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.geo-categories::-webkit-scrollbar{display:none}
+.geo-categories .pill{white-space:nowrap;flex:none}
+.geo-progress{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:15px;background:#f1f1ed;color:#666;font-size:10px;letter-spacing:1px}
+.geo-progress strong{color:#171717;font-size:14px}
+.geo-streak{text-align:center;font-size:11px;font-weight:800;color:#98702c;margin:15px 0 4px;letter-spacing:1px}
+.geo-globe{width:82px;height:82px;border-radius:26px;display:grid;place-items:center;margin:17px auto;background:linear-gradient(145deg,#f0e8d7,#e7e5f7);font-size:42px;box-shadow:0 12px 30px #0000000c;animation:geoFloat 2.8s ease-in-out infinite}
+.geo-question{text-align:center;font:700 clamp(18px,4vw,25px)/1.4 Manrope;margin:10px auto 22px;max-width:580px}
+#geoOptions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.geo-answer{justify-content:center;min-height:56px;font-weight:700;text-align:center;transition:transform .18s,border-color .18s,background .18s}
+.geo-answer:active{transform:scale(.97)}
+.geo-answer.correct{background:#e0f5e7!important;border-color:#68bd83!important;color:#176b35!important}
+.geo-answer.wrong{background:#fde7e7!important;border-color:#e58b8b!important;color:#9b2929!important}
+.geo-answer:disabled{opacity:1}
+#geoStatus{min-height:30px;margin:15px 0;font-weight:700}
+@keyframes geoFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@media(max-width:430px){#geoOptions{grid-template-columns:1fr}.geo-question{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.geo-globe{animation:none}}
 </style></head><body>
 <div class="app"><header class="top"><a class="brand" href="#" onclick="showPage('home');return false">FORTYHN<b>.</b></a><div class="tag">YOUR DIGITAL UNIVERSE</div><button class="install-toggle" id="installAppBtn" type="button" onclick="installFortyhn()" hidden>＋ <span>Install App</span></button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Ganti mode tampilan">☾ <span>Gelap</span></button><button class="avatar" id="topAvatar" onclick="showPage('profile')">F</button></header>
 <div class="layout"><aside class="side"><div class="side-label">MAIN MENU</div><div id="desktopNav"><button class="navbtn active" data-page="home" onclick="showPage('home')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="navcopy"><strong>Home</strong><small>Ringkasan</small></span></button><button class="navbtn " data-page="store" onclick="showPage('store')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8l2-5h14l2 5M8 13h3"/></svg></span><span class="navcopy"><strong>Store</strong><small>Produk digital</small></span></button><button class="navbtn " data-page="games" onclick="showPage('games')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01M5 7h14a3 3 0 0 1 3 3v7a2 2 0 0 1-3.2 1.6L16 16H8l-2.8 2.6A2 2 0 0 1 2 17v-7a3 3 0 0 1 3-3z"/></svg></span><span class="navcopy"><strong>Games</strong><small>Pilih permainan</small></span></button><button class="navbtn " data-page="music" onclick="showPage('music')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/></svg></span><span class="navcopy"><strong>Music</strong><small>Cari & putar lagu</small></span></button><button class="navbtn " data-page="profile" onclick="showPage('profile')"><span class="navicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="navcopy"><strong>Profile</strong><small>Akun kamu</small></span></button></div><div class="side-foot">FORTYHN<br>One space for your digital life.</div></aside><main class="content">
@@ -180,8 +200,19 @@ html[data-theme="light"] .install-toggle{background:#20201e;color:#fff;border-co
 <div class="heading"><div class="eyebrow">FORTYHN ARCADE · RUNNER</div><h1>Obby Rush.</h1><p>Lompat dan pindah jalur untuk menghindari rintangan. Seberapa jauh kamu bisa bertahan?</p></div>
 <div class="gamecard modern-game"><div class="row" style="justify-content:space-between"><strong>RUN DISTANCE</strong><strong id="obbyScore">0 m</strong></div><canvas id="obbyCanvas" width="720" height="330" class="arcade-canvas" aria-label="Obby Rush game"></canvas><div class="status" id="obbyStatus">Tekan Mulai untuk bermain.</div><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn primary" id="obbyStart" onclick="startObby()">Mulai / Ulang</button><button class="btn" onclick="obbyAction('left')">← Jalur</button><button class="btn" onclick="obbyAction('jump')">Lompat ↑</button><button class="btn" onclick="obbyAction('right')">Jalur →</button></div><small class="muted">Kontrol: tombol layar atau tombol panah / spasi di keyboard.</small></div></section>
 <section class="page" id="page-geoguess">
-<div class="heading"><div class="eyebrow">FORTYHN ARCADE · KNOWLEDGE</div><h1>Geo Guess.</h1><p>Baca petunjuknya, lalu tebak negara yang dimaksud. Kumpulkan streak tertinggi!</p></div>
-<div class="gamecard modern-game"><div class="row" style="justify-content:space-between"><span class="eyebrow">ROUND <b id="geoRound">1</b> / 10</span><strong id="geoScore">0 PTS</strong></div><div class="geo-globe">🌐</div><h2 id="geoClue" style="text-align:center">Negara kepulauan di Asia Tenggara...</h2><div class="games-picker" id="geoOptions"></div><div class="status" id="geoStatus">Pilih jawaban yang benar.</div><div class="row" style="justify-content:center"><button class="btn primary" id="geoNext" onclick="nextGeo()" hidden>Berikutnya</button><button class="btn" onclick="resetGeo()">Mulai ulang</button></div></div></section>
+<div class="heading"><div class="eyebrow">FORTYHN ARCADE · QUIZ ZONE</div><h1>Tebak-tebakan.</h1><p>Pilih kategori, jawab 10 pertanyaan, dan bangun streak tertinggi!</p></div>
+<div class="gamecard modern-game geo-game">
+<div class="geo-categories" id="geoCategories">
+<button class="pill active" onclick="setGeoCategory('all',this)">🔥 Campuran</button><button class="pill" onclick="setGeoCategory('country',this)">🌍 Negara</button><button class="pill" onclick="setGeoCategory('general',this)">🧠 Umum</button><button class="pill" onclick="setGeoCategory('riddle',this)">🕵️ Teka-teki</button><button class="pill" onclick="setGeoCategory('game',this)">🎮 Game</button>
+</div>
+<div class="geo-progress"><span>PERTANYAAN <b id="geoRound">1</b>/10</span><strong id="geoScore">0 PTS</strong></div>
+<div class="geo-streak" id="geoStreak">✨ STREAK 0</div>
+<div class="geo-globe" id="geoEmoji">🧩</div>
+<h2 id="geoClue" class="geo-question">Siap menguji pengetahuanmu?</h2>
+<div class="games-picker" id="geoOptions"></div>
+<div class="status" id="geoStatus">Pilih jawaban yang menurutmu benar.</div>
+<div class="row" style="justify-content:center"><button class="btn primary" id="geoNext" onclick="nextGeo()" hidden>Lanjut →</button><button class="btn" onclick="resetGeo()">Ulangi tantangan</button></div>
+</div></section>
 <section class="page" id="page-cellbattle">
 <div class="heading"><div class="eyebrow">FORTYHN ARCADE · ARENA</div><h1>Cell Battle.</h1><p>Kumpulkan orb energi untuk membesar. Hindari bot yang lebih besar dan kejar skor tertinggi!</p></div>
 <div class="gamecard modern-game"><div class="row" style="justify-content:space-between"><strong>ENERGY <span id="cellScore">0</span></strong><strong id="cellSize">SIZE 1</strong></div><canvas id="cellCanvas" width="720" height="430" class="arcade-canvas" aria-label="Cell Battle arena"></canvas><div class="status" id="cellStatus">Gunakan kontrol untuk bergerak dan kumpulkan orb.</div><div class="cell-controls"><button class="btn" onclick="moveCell(0,-1)">↑</button><div class="row" style="justify-content:center"><button class="btn" onclick="moveCell(-1,0)">←</button><button class="btn" onclick="moveCell(0,1)">↓</button><button class="btn" onclick="moveCell(1,0)">→</button></div></div><div class="row" style="justify-content:center"><button class="btn primary" onclick="startCellBattle()">Mulai ulang arena</button></div><small class="muted">Bisa juga gunakan tombol WASD atau panah di keyboard.</small></div></section>
@@ -516,20 +547,32 @@ function startObby(){obby={running:true,frame:0,score:0,lane:1,playerY:0,vy:0,ob
 function drawObby(){const c=document.getElementById('obbyCanvas');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,720,330);const grad=x.createLinearGradient(0,0,720,330);grad.addColorStop(0,'#18233e');grad.addColorStop(1,'#102e38');x.fillStyle=grad;x.fillRect(0,0,720,330);for(let i=0;i<3;i++){x.fillStyle=i===obby.lane?'#ffffff12':'#ffffff08';x.fillRect(95+i*180,0,150,330);x.strokeStyle='#ffffff20';x.setLineDash([10,12]);x.beginPath();x.moveTo(170+i*180,0);x.lineTo(170+i*180,330);x.stroke();}x.setLineDash([]);for(const o of obby.obstacles){x.fillStyle='#fb7185';x.beginPath();x.roundRect(115+o.lane*180,45+o.y,110,48,12);x.fill();}x.fillStyle='#84e8dc';x.beginPath();x.roundRect(135+obby.lane*180,250-obby.playerY,70,58,16);x.fill();x.fillStyle='#fff';x.font='bold 18px sans-serif';x.fillText('YOU',151+obby.lane*180,284-obby.playerY);document.getElementById('obbyScore').textContent=Math.floor(obby.score/8)+' m';}
 function obbyLoop(t){if(!obby.running)return;if(!obby.last)obby.last=t;const dt=Math.min(32,t-obby.last);obby.last=t;obby.frame+=dt;obby.score+=dt*.07;obby.vy-=.42;obby.playerY=Math.max(0,obby.playerY+obby.vy);if(obby.playerY===0)obby.vy=0;if(Math.random()<.025)obby.obstacles.push({lane:Math.floor(Math.random()*3),y:0});obby.obstacles.forEach(o=>o.y+=dt*.19);obby.obstacles=obby.obstacles.filter(o=>o.y<370);const hit=obby.obstacles.some(o=>o.lane===obby.lane&&o.y>180&&o.y<245&&obby.playerY<35);drawObby();if(hit){obby.running=false;document.getElementById('obbyStatus').textContent='Oops! Kamu menabrak rintangan. Jarak: '+Math.floor(obby.score/8)+' m. Coba lagi!';return;}requestAnimationFrame(obbyLoop);}
 const geoQuestions=[
-{clue:'Negara kepulauan di Asia Tenggara yang ibu kotanya Jakarta.',a:['Indonesia','Thailand','Vietnam','Filipina'],ok:'Indonesia'},
-{clue:'Negara berbentuk sepatu bot di Eropa.',a:['Spanyol','Italia','Yunani','Portugal'],ok:'Italia'},
-{clue:'Negara dengan Menara Eiffel dan ibu kota Paris.',a:['Belgia','Prancis','Swiss','Jerman'],ok:'Prancis'},
-{clue:'Negara yang terkenal dengan Gunung Fuji.',a:['Korea Selatan','China','Jepang','Nepal'],ok:'Jepang'},
-{clue:'Negara dengan kota Sydney dan hewan kanguru.',a:['Australia','Selandia Baru','Kanada','Brasil'],ok:'Australia'},
-{clue:'Negara dengan piramida Giza.',a:['Maroko','Mesir','Turki','Yordania'],ok:'Mesir'},
-{clue:'Negara terbesar di Amerika Selatan.',a:['Argentina','Peru','Brasil','Chile'],ok:'Brasil'},
-{clue:'Negara Skandinavia yang ibu kotanya Stockholm.',a:['Norwegia','Swedia','Finlandia','Denmark'],ok:'Swedia'},
-{clue:'Negara yang memiliki kota Istanbul dan Ankara.',a:['Turki','Iran','Yunani','Georgia'],ok:'Turki'},
-{clue:'Negara dengan ibu kota Seoul.',a:['Korea Utara','Jepang','Korea Selatan','Mongolia'],ok:'Korea Selatan'}];
-let geo={round:0,score:0,answered:false,order:[]};
-function resetGeo(){geo={round:0,score:0,answered:false,order:geoQuestions.map((_,i)=>i).sort(()=>Math.random()-.5)};renderGeo();}
-function renderGeo(){const q=geoQuestions[geo.order[geo.round]];document.getElementById('geoRound').textContent=Math.min(geo.round+1,10);document.getElementById('geoScore').textContent=geo.score+' PTS';document.getElementById('geoClue').textContent=geo.round>=10?'Tantangan selesai!':q.clue;const box=document.getElementById('geoOptions');box.innerHTML='';if(geo.round<10)q.a.forEach(a=>{const b=document.createElement('button');b.className='game-pick';b.textContent=a;b.onclick=()=>answerGeo(a,b);box.append(b);});document.getElementById('geoStatus').textContent=geo.round>=10?'Skor akhir: '+geo.score+' dari 100. Main lagi untuk tantangan baru.':'Pilih jawaban yang benar.';document.getElementById('geoNext').hidden=!geo.answered||geo.round>=10;}
-function answerGeo(a,btn){if(geo.answered)return;geo.answered=true;const q=geoQuestions[geo.order[geo.round]];const buttons=[...document.querySelectorAll('#geoOptions button')];buttons.forEach(b=>{b.disabled=true;if(b.textContent===q.ok)b.classList.add('correct');});if(a===q.ok){geo.score+=10;document.getElementById('geoStatus').textContent='Tepat! +10 poin.';}else{btn.classList.add('wrong');document.getElementById('geoStatus').textContent='Belum tepat. Jawabannya: '+q.ok+'.';}document.getElementById('geoScore').textContent=geo.score+' PTS';document.getElementById('geoNext').hidden=geo.round>=9;}
+{cat:'country',emoji:'🇮🇩',clue:'Aku punya ribuan pulau dan ibu kotaku Jakarta. Negara apakah aku?',a:['Indonesia','Filipina','Thailand','Vietnam'],ok:'Indonesia'},
+{cat:'country',emoji:'🇯🇵',clue:'Gunung Fuji dan bunga sakura identik denganku.',a:['China','Jepang','Korea Selatan','Nepal'],ok:'Jepang'},
+{cat:'country',emoji:'🇮🇹',clue:'Bentuk wilayahku sering dibandingkan dengan sepatu bot.',a:['Yunani','Italia','Portugal','Spanyol'],ok:'Italia'},
+{cat:'country',emoji:'🇪🇬',clue:'Piramida Giza dan Sungai Nil berada di negara ini.',a:['Mesir','Maroko','India','Turki'],ok:'Mesir'},
+{cat:'country',emoji:'🇧🇷',clue:'Negara terbesar di Amerika Selatan, terkenal dengan Amazon.',a:['Argentina','Chile','Brasil','Peru'],ok:'Brasil'},
+{cat:'general',emoji:'🪐',clue:'Planet terbesar di tata surya kita adalah...',a:['Bumi','Saturnus','Jupiter','Mars'],ok:'Jupiter'},
+{cat:'general',emoji:'🫀',clue:'Organ tubuh yang memompa darah ke seluruh tubuh adalah...',a:['Paru-paru','Jantung','Hati','Ginjal'],ok:'Jantung'},
+{cat:'general',emoji:'🌈',clue:'Warna yang muncul dari campuran biru dan kuning adalah...',a:['Ungu','Oranye','Hijau','Merah'],ok:'Hijau'},
+{cat:'general',emoji:'🐙',clue:'Hewan laut yang punya tiga jantung adalah...',a:['Hiu','Gurita','Paus','Lumba-lumba'],ok:'Gurita'},
+{cat:'general',emoji:'💡',clue:'Alat untuk mengukur suhu disebut...',a:['Barometer','Termometer','Speedometer','Altimeter'],ok:'Termometer'},
+{cat:'riddle',emoji:'🧩',clue:'Semakin banyak diambil, semakin besar jadinya. Apakah itu?',a:['Lubang','Air','Batu','Bayangan'],ok:'Lubang'},
+{cat:'riddle',emoji:'🕰️',clue:'Punya jarum tetapi tidak bisa menjahit. Apakah aku?',a:['Pohon','Jam','Landak','Kompas'],ok:'Jam'},
+{cat:'riddle',emoji:'📚',clue:'Aku punya banyak halaman, tetapi bukan rumah. Apakah aku?',a:['Buku','Kalender','Koran','Album'],ok:'Buku'},
+{cat:'riddle',emoji:'🌧️',clue:'Aku jatuh dari langit, tetapi tidak pernah terluka.',a:['Daun','Hujan','Bintang','Debu'],ok:'Hujan'},
+{cat:'riddle',emoji:'🪮',clue:'Punya gigi banyak, tetapi tidak bisa menggigit.',a:['Sisir','Gergaji','Garpu','Ritsleting'],ok:'Sisir'},
+{cat:'game',emoji:'⛏️',clue:'Game sandbox yang terkenal dengan blok-blok dan creeper.',a:['Roblox','Minecraft','Terraria','Fortnite'],ok:'Minecraft'},
+{cat:'game',emoji:'🏝️',clue:'Game battle royale dengan mode Battle Royale dan Creative.',a:['PUBG Mobile','Free Fire','Fortnite','Valorant'],ok:'Fortnite'},
+{cat:'game',emoji:'🎯',clue:'Game FPS taktis 5 lawan 5 buatan Riot Games.',a:['Counter-Strike','Valorant','Apex Legends','Overwatch'],ok:'Valorant'},
+{cat:'game',emoji:'🧱',clue:'Platform game yang memungkinkan pemain membuat pengalaman sendiri.',a:['Roblox','Among Us','Clash Royale','Subway Surfers'],ok:'Roblox'},
+{cat:'game',emoji:'🚗',clue:'Seri game balapan open-world yang berlatar Meksiko pada edisi kelima.',a:['Need for Speed','Gran Turismo','Forza Horizon','Mario Kart'],ok:'Forza Horizon'}
+];
+let geo={round:0,score:0,streak:0,answered:false,order:[],category:'all'};
+function setGeoCategory(category,button){geo.category=category;document.querySelectorAll('#geoCategories .pill').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');resetGeo();}
+function resetGeo(){const pool=geoQuestions.map((q,i)=>({q,i})).filter(x=>geo.category==='all'||x.q.cat===geo.category);geo={...geo,round:0,score:0,streak:0,answered:false,order:pool.map(x=>x.i).sort(()=>Math.random()-.5).slice(0,10)};renderGeo();}
+function renderGeo(){const done=geo.round>=geo.order.length;const q=done?null:geoQuestions[geo.order[geo.round]];document.getElementById('geoRound').textContent=done?10:geo.round+1;document.getElementById('geoScore').textContent=geo.score+' PTS';document.getElementById('geoStreak').textContent='✨ STREAK '+geo.streak;document.getElementById('geoEmoji').textContent=done?'🏆':q.emoji;document.getElementById('geoClue').textContent=done?'Tantangan selesai!':q.clue;const box=document.getElementById('geoOptions');box.innerHTML='';if(!done)q.a.forEach(a=>{const b=document.createElement('button');b.className='game-pick geo-answer';b.textContent=a;b.onclick=()=>answerGeo(a,b);box.append(b);});document.getElementById('geoStatus').textContent=done?'Skor akhir: '+geo.score+' dari '+(geo.order.length*10)+'. Pilih kategori atau ulangi!':'Pilih jawaban yang benar.';document.getElementById('geoNext').hidden=!geo.answered||done;document.getElementById('geoNext').textContent=geo.round===geo.order.length-1?'Lihat hasil':'Lanjut →';}
+function answerGeo(a,btn){if(geo.answered)return;geo.answered=true;const q=geoQuestions[geo.order[geo.round]],buttons=[...document.querySelectorAll('#geoOptions button')];buttons.forEach(b=>{b.disabled=true;if(b.textContent===q.ok)b.classList.add('correct');});if(a===q.ok){geo.score+=10;geo.streak++;document.getElementById('geoStatus').textContent='BENAR! +10 poin · streak '+geo.streak+' 🔥';}else{geo.streak=0;btn.classList.add('wrong');document.getElementById('geoStatus').textContent='Belum tepat. Jawabannya: '+q.ok+'.';}document.getElementById('geoScore').textContent=geo.score+' PTS';document.getElementById('geoStreak').textContent='✨ STREAK '+geo.streak;document.getElementById('geoNext').hidden=false;}
 function nextGeo(){if(!geo.answered)return;geo.round++;geo.answered=false;renderGeo();}
 let cell={x:360,y:215,r:13,score:0,dx:0,dy:0,orbs:[],bots:[],running:false};
 function startCellBattle(){cell={x:360,y:215,r:13,score:0,dx:0,dy:0,orbs:[],bots:[],running:true};for(let i=0;i<32;i++)cell.orbs.push({x:20+Math.random()*680,y:20+Math.random()*390,r:5+Math.random()*3});for(let i=0;i<5;i++)cell.bots.push({x:40+Math.random()*640,y:40+Math.random()*350,r:15+Math.random()*13,a:Math.random()*6.28});document.getElementById('cellStatus').textContent='Kumpulkan orb. Hindari bot yang lebih besar!';requestAnimationFrame(cellLoop);}
