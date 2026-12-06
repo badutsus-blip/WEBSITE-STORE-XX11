@@ -240,10 +240,10 @@ html[data-theme="light"] .install-toggle{background:#20201e;color:#fff;border-co
 .recent-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text)}
 .recent-item .recent-note{margin-left:auto;color:var(--muted);font-size:11px}
 .fortyhn-mini{position:fixed;z-index:9998;right:22px;bottom:20px;width:min(340px,calc(100vw - 28px));display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 12px 40px #0003;backdrop-filter:blur(18px)}
-.fortyhn-mini[hidden]{display:none!important}.mini-disc{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#b18cff,#57d7d0);color:#15131b}
+.fortyhn-mini[hidden]{display:none!important}.mini-disc{width:48px;height:48px;flex:0 0 48px;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#b18cff,#57d7d0);color:#15131b}.mini-disc img{width:100%;height:100%;object-fit:cover}.mini-disc.has-cover{background:#222}
 .mini-meta{min-width:0;flex:1}.mini-meta strong,.mini-meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mini-meta small{color:var(--muted);margin-top:3px}
 .mini-open{border:0;border-radius:12px;padding:9px 11px;background:var(--accent);color:#171717;font-weight:700}
-@media(max-width:800px){.fortyhn-mini{right:10px;bottom:82px;width:min(340px,calc(100vw - 20px))}}
+@media(max-width:800px){.fortyhn-mini{right:10px;bottom:calc(112px + env(safe-area-inset-bottom));width:min(340px,calc(100vw - 20px));padding:10px 12px}.mobilebar{gap:5px;padding:9px 8px 10px}.mobilebar .navbtn{padding:8px 9px;gap:5px}.mobilebar .navicon{width:34px;height:32px}}
 @media(prefers-reduced-motion:reduce){.fortyhn-mini{backdrop-filter:none}}
 .favorite-current{margin-top:10px;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:var(--text);font-weight:650}
 .favorite-current.active{color:#e7a4c7;border-color:#e7a4c7}
@@ -954,6 +954,13 @@ function playFortyhnAudio(trackId,title,artist){
  const visualizer=document.getElementById('fortyhnVisualizer');if(visualizer)visualizer.classList.add('active');
  const mini=document.getElementById('fortyhnMiniPlayer');if(mini)mini.hidden=false;
  document.getElementById('fortyhnMiniTitle').textContent=title;document.getElementById('fortyhnMiniArtist').textContent=artist;
+ const cover=document.getElementById('fortyhnMiniCover'),disc=document.querySelector('#fortyhnMiniPlayer .mini-disc');
+ if(cover){cover.hidden=true;cover.removeAttribute('src');}
+ if(disc)disc.classList.remove('has-cover');
+ fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+trackId))
+  .then(r=>{if(!r.ok)throw new Error('Cover tidak tersedia');return r.json();})
+  .then(data=>{if(!currentFortyhnTrack||currentFortyhnTrack.id!==trackId||!data.thumbnail_url)return;if(cover){cover.src=data.thumbnail_url;cover.alt='Cover '+title;cover.hidden=false;if(disc)disc.classList.add('has-cover');}})
+  .catch(()=>{});
  renderFortyhnRecent();
 }
 function loadFortyhnAudio(){
@@ -1335,4 +1342,4 @@ async function findUsername(){
 
 renderProducts();watchStoreProducts();renderCart();drawBoard();if(location.hash==='#chess')chessInit();if(location.hash&&menu.some(x=>x[0]===location.hash.slice(1)))showPage(location.hash.slice(1));
 renderFortyhnRecent();renderFortyhnFavorites();updateFortyhnFavoriteButton();
-</script><div class="fortyhn-mini" id="fortyhnMiniPlayer" hidden><div class="mini-disc">♫</div><div class="mini-meta"><strong id="fortyhnMiniTitle">Belum ada lagu</strong><small id="fortyhnMiniArtist">FORTYHN Music</small></div><button class="mini-open" onclick="showPage('music')">Buka</button></div></body></html>
+</script><div class="fortyhn-mini" id="fortyhnMiniPlayer" hidden><div class="mini-disc" id="fortyhnMiniDisc">♫<img id="fortyhnMiniCover" alt="" hidden></div><div class="mini-meta"><strong id="fortyhnMiniTitle">Belum ada lagu</strong><small id="fortyhnMiniArtist">FORTYHN Music</small></div><button class="mini-open" onclick="showPage('music')">Buka</button></div></body></html>
