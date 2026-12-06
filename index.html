@@ -121,10 +121,41 @@ function renderProducts(type=storeFilter){
  storeFilter=type;
  const box=document.getElementById('products');if(!box)return;
  const visible=products.filter(p=>!p.hidden&&(type==='all'||p.type===type));
- box.innerHTML=visible.map(p=>{const i=products.indexOf(p),img=p.imageUrl||getProductLogo(p);return '<article class="product"><div class="producticon">'+(img?'<img src="'+escapeStoreText(img)+'" alt="'+escapeStoreText(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">':'')+'<span class="productfallback"'+(img?' style="display:none"':'')+'>'+escapeStoreText(p.icon||'✨')+'</span></div><h3>'+escapeStoreText(p.name)+'</h3><p>'+escapeStoreText(p.desc||'Produk digital FORTYHN.')+'</p><div class="productfoot"><span class="price">'+(p.price?escapeStoreText(p.price):'Cek harga')+'</span><button class="small" onclick="openProduct('+i+')">Detail ↗</button></div></article>'}).join('');
+ box.innerHTML=visible.map(p=>{const i=products.indexOf(p),img=getProductLogo(p);return '<article class="product"><div class="producticon">'+(img?'<img src="'+escapeStoreText(img)+'" alt="'+escapeStoreText(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">':'')+'<span class="productfallback"'+(img?' style="display:none"':'')+'>'+escapeStoreText(p.icon||'✨')+'</span></div><h3>'+escapeStoreText(p.name)+'</h3><p>'+escapeStoreText(p.desc||'Produk digital FORTYHN.')+'</p><div class="productfoot"><span class="price">'+(p.price?escapeStoreText(p.price):'Cek harga')+'</span><button class="small" onclick="openProduct('+i+')">Detail ↗</button></div></article>'}).join('');
  if(!visible.length)box.innerHTML='<p class="muted">Belum ada produk di kategori ini.</p>';
 }
-function getProductLogo(p){const n=(p.name||'').toLowerCase();const logos=[['netflix','netflix','E50914'],['spotify','spotify','1DB954'],['youtube','youtube','FF0033'],['canva','canva','00C4CC'],['capcut','capcut','FFFFFF'],['chatgpt','openai','FFFFFF'],['microsoft','microsoft','737373'],['telkomsel','telkomsel','E31E24'],['indosat','indosat','FFCC00'],['im3','indosat','FFCC00'],['xl','xl','002D74'],['axis','axis','702082'],['tri','three','ED1C24'],['smartfren','smartfren','E60012'],['mobile legends','mobilelegends','D6B56D'],['free fire','garena','E60012'],['pubg','pubg','F2A900'],['roblox','roblox','FFFFFF'],['steam','steam','FFFFFF'],['pln','pln','0072BC'],['voucher','googleplay','34A853']];const hit=logos.find(x=>n.includes(x[0]));if(hit)return 'https://cdn.simpleicons.org/'+hit[1]+'/'+hit[2];return 'https://cdn.simpleicons.org/googleplay/34A853';}
+function getProductLogo(p){
+ const n=(p.name||'').toLowerCase();
+ const brandAssets=[
+  {keys:['netflix'],url:'https://cdn.simpleicons.org/netflix/E50914'},
+  {keys:['spotify'],url:'https://cdn.simpleicons.org/spotify/1ED760'},
+  {keys:['youtube'],url:'https://cdn.simpleicons.org/youtube/FF0000'},
+  {keys:['canva'],url:'https://cdn.simpleicons.org/canva/00C4CC'},
+  {keys:['roblox'],url:'https://cdn.simpleicons.org/roblox/000000'},
+  {keys:['steam'],url:'https://cdn.simpleicons.org/steam/000000'},
+  {keys:['pubg'],url:'https://cdn.simpleicons.org/pubg/F4B942'}
+ ];
+ const hit=brandAssets.find(x=>x.keys.some(k=>n.includes(k)));
+ if(hit)return hit.url;
+ const domains=[
+  {keys:['capcut'],domain:'capcut.com'},
+  {keys:['chatgpt','openai'],domain:'openai.com'},
+  {keys:['microsoft'],domain:'microsoft.com'},
+  {keys:['telkomsel'],domain:'telkomsel.com'},
+  {keys:['indosat','im3'],domain:'indosatooredoo.com'},
+  {keys:['axis'],domain:'axis.co.id'},
+  {keys:['xl'],domain:'xl.co.id'},
+  {keys:['tri'],domain:'tri.co.id'},
+  {keys:['smartfren'],domain:'smartfren.com'},
+  {keys:['mobile legends'],domain:'mobilelegends.com'},
+  {keys:['free fire'],domain:'ff.garena.com'},
+  {keys:['pln'],domain:'web.pln.co.id'},
+  {keys:['voucher'],domain:'play.google.com'}
+ ];
+ const match=domains.find(x=>x.keys.some(k=>n.includes(k)));
+ if(match)return 'https://www.google.com/s2/favicons?domain='+match.domain+'&sz=128';
+ return 'https://www.google.com/s2/favicons?domain=play.google.com&sz=128';
+}
 function escapeStoreText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function filterProducts(type,el){document.querySelectorAll('#page-store .filters .pill').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderProducts(type)}
 function openProduct(i){chosen=products[i];if(!chosen)return;modalname.textContent=chosen.name;modaldesc.textContent=(chosen.desc||'')+(chosen.price?' Harga: '+chosen.price+'.':' Harga dan ketersediaan dikonfirmasi admin.');note.value='';modal.classList.add('show')}function closeModal(){modal.classList.remove('show')}
