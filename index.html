@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a12"><title>FORTYHN — Digital Universe</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FORTYHN"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="theme-color" content="#090a12"><title>FORTYHN — Digital Universe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 
@@ -89,8 +89,13 @@ html[data-theme="light"] .avatar{background:#20201e;color:#fff}
 html[data-theme="light"] .developer-social{background:#fff;border-color:#e5e2da}
 html[data-theme="light"] .developer-social-card{background:#faf9f6;border-color:#e5e2da}
 @media(max-width:520px){.developer-social{margin:25px 0 20px;padding:17px;border-radius:21px}.developer-social-grid{grid-template-columns:1fr}.developer-social-card{padding:12px}}
+
+.install-toggle{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #c6a66b;border-radius:99px;background:#c6a66b;color:#171717;font-size:11px;font-weight:800}
+.install-toggle[hidden]{display:none!important}
+html[data-theme="light"] .install-toggle{background:#20201e;color:#fff;border-color:#20201e}
+@media(max-width:520px){.install-toggle{padding:8px 9px;font-size:10px}}
 </style></head><body>
-<div class="app"><header class="top"><a class="brand" href="#" onclick="showPage('home');return false">FORTYHN<b>.</b></a><div class="tag">YOUR DIGITAL UNIVERSE</div><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Ganti mode tampilan">☾ <span>Gelap</span></button><button class="avatar" id="topAvatar" onclick="showPage('profile')">F</button></header>
+<div class="app"><header class="top"><a class="brand" href="#" onclick="showPage('home');return false">FORTYHN<b>.</b></a><div class="tag">YOUR DIGITAL UNIVERSE</div><button class="install-toggle" id="installAppBtn" type="button" onclick="installFortyhn()" hidden>＋ <span>Install App</span></button><button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Ganti mode tampilan">☾ <span>Gelap</span></button><button class="avatar" id="topAvatar" onclick="showPage('profile')">F</button></header>
 <div class="layout"><aside class="side"><div class="side-label">MAIN MENU</div><div id="desktopNav"><button class="navbtn active" data-page="home" onclick="showPage('home')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="navcopy"><strong>Home</strong><small>Ringkasan</small></span></button><button class="navbtn " data-page="store" onclick="showPage('store')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8l2-5h14l2 5M8 13h3"/></svg></span><span class="navcopy"><strong>Store</strong><small>Produk digital</small></span></button><button class="navbtn " data-page="games" onclick="showPage('games')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01M5 7h14a3 3 0 0 1 3 3v7a2 2 0 0 1-3.2 1.6L16 16H8l-2.8 2.6A2 2 0 0 1 2 17v-7a3 3 0 0 1 3-3z"/></svg></span><span class="navcopy"><strong>Games</strong><small>Pilih permainan</small></span></button><button class="navbtn " data-page="music" onclick="showPage('music')"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/></svg></span><span class="navcopy"><strong>Music</strong><small>Cari & putar lagu</small></span></button><button class="navbtn " data-page="profile" onclick="showPage('profile')"><span class="navicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="navcopy"><strong>Profile</strong><small>Akun kamu</small></span></button></div><div class="side-foot">FORTYHN<br>One space for your digital life.</div></aside><main class="content">
 <section class="page active" id="page-home"><div class="hero"><div class="hero-copy"><div class="eyebrow">✦ A LITTLE MORE THAN A STORE</div><h1>Your world.<br><span class="gradient">One space.</span></h1><p>Jelajahi kebutuhan digital, main bareng teman, dan nikmati musik online dalam satu tempat.</p><div class="actions"><button class="btn primary" onclick="showPage('store')">Explore store ↗</button><button class="btn" onclick="showPage('games')">Play with friends</button></div></div></div><div class="heading"><div class="eyebrow">DISCOVER</div><h1>Choose your space.</h1><p>Pilih menu untuk masuk ke halaman khususnya.</p></div><div class="tiles">
 <div class="tile" onclick="showPage('store')"><div class="tileicon"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8l2-5h14l2 5M8 13h3"/></svg></div><h3>Digital Store</h3><p>Premium apps, pulsa, kuota dan voucher.</p></div>
@@ -189,6 +194,32 @@ function applyFortyhnTheme(theme){
  try{localStorage.setItem('fortyhn-theme',fortyhnTheme);}catch(e){}
 }
 function toggleTheme(){applyFortyhnTheme(fortyhnTheme==='dark'?'light':'dark');}
+
+let fortyhnInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();fortyhnInstallPrompt=event;
+ const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=false;
+});
+window.addEventListener('appinstalled',()=>{
+ fortyhnInstallPrompt=null;const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=true;
+ if(typeof toast==='function')toast('FORTYHN berhasil dipasang!');
+});
+async function installFortyhn(){
+ if(fortyhnInstallPrompt){
+  fortyhnInstallPrompt.prompt();
+  const choice=await fortyhnInstallPrompt.userChoice;
+  if(choice&&choice.outcome==='accepted'){const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=true;}
+  fortyhnInstallPrompt=null;
+ }else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+  if(typeof toast==='function')toast('Di Safari, tekan Bagikan lalu pilih Add to Home Screen.');
+ }else if(typeof toast==='function'){
+  toast('Buka menu browser ⋮ lalu pilih Install app atau Tambahkan ke layar utama.');
+ }
+}
+if('serviceWorker' in navigator && location.protocol==='https:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('FORTYHN offline mode unavailable:',err)));
+}
+
 (function(){let saved='dark';try{saved=localStorage.getItem('fortyhn-theme')||'dark';}catch(e){}applyFortyhnTheme(saved);})();
 const ADMIN_WA='6281549230676'; // nomor WhatsApp admin FORTYHN
 const menu=[['home','Home','Ringkasan','<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['store','Store','Produk digital','<path d="M3 8h18v12H3zM3 8l2-5h14l2 5M8 13h3"/>'],['games','Games','Pilih permainan','<path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01M5 7h14a3 3 0 0 1 3 3v7a2 2 0 0 1-3.2 1.6L16 16H8l-2.8 2.6A2 2 0 0 1 2 17v-7a3 3 0 0 1 3-3z"/>'],['music','Music','Cari & putar lagu','<path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3z"/>'],['profile','Profile','Akun kamu','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
