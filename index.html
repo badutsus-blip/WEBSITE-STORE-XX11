@@ -95,22 +95,27 @@ html[data-theme="light"] .developer-social-card{background:#faf9f6;border-color:
 html[data-theme="light"] .install-toggle{background:#20201e;color:#fff;border-color:#20201e}
 @media(max-width:520px){.install-toggle{padding:8px 9px;font-size:10px}}
 
-/* FORTYHN logo motion — lightweight CSS, responsive and motion-accessible */
-.brand{display:inline-block;transform-origin:center;animation:fortyhn-logo-breathe 4.8s ease-in-out infinite;will-change:opacity}
-.brand b{display:inline-block;animation:fortyhn-logo-dot 4.8s ease-in-out infinite}
-@keyframes fortyhn-logo-breathe{
-  0%,100%{opacity:1;text-shadow:0 0 0 transparent}
-  50%{opacity:.94;text-shadow:0 0 10px color-mix(in srgb,var(--cyan) 26%,transparent)}
+
+/* FORTYHN visible logo shimmer — CSS only */
+.brand{position:relative;isolation:isolate;display:inline-block;animation:fortyhn-logo-glow 3.2s ease-in-out infinite}
+.brand::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-5px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#c6a66b 28%,#fff4cf 50%,#84e8dc 72%,transparent);background-size:220% 100%;animation:fortyhn-logo-sweep 2.7s linear infinite;pointer-events:none}
+.brand b{display:inline-block;animation:fortyhn-logo-float 2.4s ease-in-out infinite}
+@keyframes fortyhn-logo-glow{
+  0%,100%{text-shadow:0 0 2px #c6a66b22}
+  50%{text-shadow:0 0 7px #c6a66b99,0 0 15px #84e8dc66}
 }
-@keyframes fortyhn-logo-dot{
-  0%,100%{opacity:1;transform:translateY(0)}
-  50%{opacity:.72;transform:translateY(-1px)}
+@keyframes fortyhn-logo-sweep{
+  0%{background-position:100% 0;opacity:.35}
+  50%{opacity:1}
+  100%{background-position:-120% 0;opacity:.35}
+}
+@keyframes fortyhn-logo-float{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-3px) scale(1.08)}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand,.brand b{animation:none!important;transform:none!important;will-change:auto}
-}
-@media(max-width:520px){
-  .brand{animation-duration:6s}
+  .brand,.brand::after,.brand b{animation:none!important}
+  .brand::after{opacity:.45}
 }
 
 </style></head><body>
