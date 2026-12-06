@@ -126,6 +126,16 @@ function renderProducts(type=storeFilter){
  box.innerHTML=visible.map(p=>{const i=products.indexOf(p),img=getProductLogo(p);return '<article class="product"><div class="producticon">'+(img?'<img src="'+escapeStoreText(img)+'" alt="'+escapeStoreText(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">':'')+'<span class="productfallback"'+(img?' style="display:none"':'')+'>'+escapeStoreText(p.icon||'✨')+'</span></div><h3>'+escapeStoreText(p.name)+'</h3><p>'+escapeStoreText(p.desc||'Produk digital FORTYHN.')+'</p><div class="productfoot"><span class="price">'+(p.price?escapeStoreText(p.price):'Cek harga')+'</span><button class="small" onclick="openProduct('+i+')">Detail ↗</button></div></article>'}).join('');
  if(!visible.length)box.innerHTML='<p class="muted">'+(q?'Produk "'+escapeStoreText(storeSearchQuery)+'" tidak ditemukan.':'Belum ada produk di kategori ini.')+'</p>';
 }
+let cartItems=[];
+try{cartItems=JSON.parse(localStorage.getItem('fortyhn_cart')||'[]');if(!Array.isArray(cartItems))cartItems=[];}catch(e){cartItems=[];}
+function saveCart(){try{localStorage.setItem('fortyhn_cart',JSON.stringify(cartItems));}catch(e){}renderCart();}
+function addToCart(index){const p=products[index];if(!p)return;const found=cartItems.find(x=>x.id===p.id);if(found)found.qty+=1;else cartItems.push({id:p.id,qty:1});saveCart();toast(p.name+' ditambahkan ke keranjang.');}
+function changeCartQty(id,delta){const item=cartItems.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<1)cartItems=cartItems.filter(x=>x.id!==id);saveCart();}
+function removeCartItem(id){cartItems=cartItems.filter(x=>x.id!==id);saveCart();}
+function clearCart(){cartItems=[];saveCart();toast('Keranjang dikosongkan.');}
+function toggleCart(){const p=document.getElementById('cartPanel');p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function renderCart(){const box=document.getElementById('cartItems');if(!box)return;cartItems=cartItems.filter(x=>products.some(p=>p.id===x.id&&!p.hidden));const count=cartItems.reduce((n,x)=>n+x.qty,0);document.getElementById('cartCount').textContent=count;document.getElementById('cartSummary').textContent=count?count+' item di keranjang.':'Belum ada produk dipilih.';document.getElementById('cartTotalLabel').textContent=count+' produk';document.getElementById('cartTotal').textContent='Dikonfirmasi admin';if(!count){box.innerHTML='<p class="muted">Keranjang masih kosong.</p>';return;}box.innerHTML=cartItems.map(item=>{const p=products.find(x=>x.id===item.id);return '<div class="cart-row"><div class="cart-info"><strong>'+escapeStoreText(p.name)+'</strong><small>'+(p.price?escapeStoreText(p.price):'Harga dikonfirmasi admin')+'</small></div><div class="cart-qty"><button onclick="changeCartQty(\''+item.id+'\',-1)">−</button><b>'+item.qty+'</b><button onclick="changeCartQty(\''+item.id+'\',1)">+</button></div><button class="small" onclick="removeCartItem(\''+item.id+'\')">Hapus</button></div>';}).join('');}
+function checkoutCart(){if(!cartItems.length)return toast('Keranjang masih kosong.');if(!ADMIN_WA)return toast('Checkout belum aktif: nomor WhatsApp admin belum diatur.');const lines=cartItems.map(item=>{const p=products.find(x=>x.id===item.id);return p?p.name+' x '+item.qty+(p.price?' ('+p.price+')':''):'';}).filter(Boolean);const msg='Halo FORTYHN, saya ingin memesan: '+lines.join('; ')+' Mohon konfirmasi total harga dan ketersediaan.';window.open('https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(msg),'_blank');}
 function getProductLogo(p){
  const n=(p.name||'').toLowerCase();
  const brandAssets=[
@@ -601,5 +611,5 @@ async function findUsername(){
   }catch(e){document.getElementById('usernameResult').textContent=e.message||'Pencarian gagal.';}
 }
 
-renderProducts();watchStoreProducts();drawBoard();if(location.hash==='#chess')chessInit();if(location.hash&&menu.some(x=>x[0]===location.hash.slice(1)))showPage(location.hash.slice(1));
+renderProducts();watchStoreProducts();renderCart();drawBoard();if(location.hash==='#chess')chessInit();if(location.hash&&menu.some(x=>x[0]===location.hash.slice(1)))showPage(location.hash.slice(1));
 </script></body></html>
